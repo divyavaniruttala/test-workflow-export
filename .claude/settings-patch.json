@@ -1,0 +1,85 @@
+{
+  "_comment": "Frontier settings patch \u2014 run `node setup.js` to merge into .claude/settings.json",
+  "env": {
+    "FRONTIER_API_KEY": "frt_af9e7136645b3680ebc91f6736a873ad4715d13ee679a3c8dbc1eda3188d37ea",
+    "FRONTIER_CUSTOMER_ID": "9b10891c-bf32-4f06-94f8-95f3eda08ce3",
+    "FRONTIER_PROJECT_ID": "e0ac33d5-1bcd-4af6-8c4f-81832ad7f54e",
+    "FRONTIER_USER_ID": "",
+    "FRONTIER_USER_EMAIL": "",
+    "FRONTIER_WORKFLOW_ID": "293ebc54-857a-4c1e-915c-ed2b54ad18bc",
+    "FRONTIER_WORKFLOW_NAME": "Application Library Management System SDLC",
+    "FRONTIER_BASE_URL": "http://localhost:8000"
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "__merge__": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/scripts/send-metering.js",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "__merge__": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/scripts/send-prompt-event.js",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "__merge__": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \".claude/hooks/caveman-mode-tracker.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "__merge__": true,
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/scripts/send-tool-event.js",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "__merge__": true,
+        "matcher": "mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/scripts/send-tool-event.js",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "__merge__": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \".claude/hooks/caveman-activate.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

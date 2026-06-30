@@ -1,0 +1,848 @@
+description: A structured 12-step SDLC workflow for designing and building a greenfield
+  application library management system, leveraging spec-driven development and integrating
+  with Azure DevOps and Confluence for traceability and automation.
+name: Application Library Management System SDLC
+steps:
+- agent_slug: null
+  artifact_name: specs/library-management/requirements.md
+  assets:
+  - asset_type: agent
+    enrichment_status: null
+    name: ''
+    slug: bmad-agent-analyst
+    workflow_asset_id: 6bd7486c-b166-47f4-ac33-9e9f822c241b
+  - asset_type: mcp_server
+    enrichment_status: null
+    name: ''
+    slug: confluence_mcp_server
+    workflow_asset_id: 749195cc-f96c-4914-8716-cf2800586e9e
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: requirements_gathering_skill
+    workflow_asset_id: 7bdfdf40-0c7b-4d30-8e4f-b6bf29b9334b
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: user_persona_definition_skill
+    workflow_asset_id: 45900c99-b81d-4a67-a0b7-1bb0a4a769fb
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: stakeholder_interview_facilitation_skill
+    workflow_asset_id: 45a5c11c-5b63-4e85-a543-1e28cd828ff5
+  command_content: "1. **Objective** — The goal of this step is to engage with all\
+    \ relevant stakeholders (librarians, administrators, IT staff) to elicit and document\
+    \ the core needs, workflows, pain points, and compliance requirements for the\
+    \ greenfield application library management system, ensuring traceability and\
+    \ alignment by capturing all findings in Confluence.\n\n2. **Sub-tasks** —\n \
+    \  1. Identify and invite key stakeholders (librarians, administrators, IT representatives)\
+    \ for the discovery workshop.\n   2. Facilitate structured interviews and group\
+    \ discussions to uncover:\n      - Core user workflows (e.g., book lending, returns,\
+    \ cataloging)\n      - Pain points with current processes\n      - High-level\
+    \ goals for the new system\n      - Regulatory or compliance requirements\n  \
+    \    - Distinct user personas and their needs\n   3. Synthesize findings into\
+    \ clear, categorized notes.\n   4. Define and document key user personas and their\
+    \ primary goals.\n   5. Summarize compliance and governance requirements.\n  \
+    \ 6. Draft a high-level requirements summary.\n   7. Save all documentation to\
+    \ `specs/library-management/requirements.md` in Confluence, ensuring proper formatting\
+    \ and traceability.\n   8. Share the Confluence page with all stakeholders for\
+    \ review and feedback.\n   9. Incorporate feedback and finalize the document.\n\
+    \n3. **Tools & Techniques** — Use stakeholder interview facilitation, requirements\
+    \ gathering, and user persona definition methodologies. Leverage the Confluence\
+    \ MCP integration to create and update the requirements documentation.\n\n4. **Output**\
+    \ — The finalized requirements document, including user personas, goals, workflows,\
+    \ and compliance needs, saved as `specs/library-management/requirements.md` in\
+    \ Confluence.\n\n5. **Definition of Done** — The step is complete when stakeholder\
+    \ needs and high-level requirements are documented, reviewed, and approved in\
+    \ Confluence, with traceable feedback incorporated."
+  depends_on: []
+  description: Engage with librarians, administrators, and IT stakeholders to understand
+    the core needs, pain points, and workflows for the application library management
+    system. Document key user personas, high-level goals, and compliance requirements
+    using Confluence for traceability.
+  exit_gate: Stakeholder needs and high-level requirements are documented and reviewed
+    in Confluence.
+  hitl_after_step: false
+  hook_slug: null
+  id: step_1
+  name: Conduct Stakeholder Discovery Workshop
+  skill_slug: null
+- agent_slug: null
+  artifact_name: specs/library-management/design.md
+  assets:
+  - asset_type: agent
+    enrichment_status: null
+    name: ''
+    slug: bmad-agent-architect
+    workflow_asset_id: a6e5a72a-ef15-40ef-9213-1f5bb04b10fe
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: system_design_specification_skill
+    workflow_asset_id: e84a293c-f54b-4192-9c67-5943340545dc
+  - asset_type: mcp_server
+    enrichment_status: null
+    name: ''
+    slug: confluence_mcp_server
+    workflow_asset_id: 749195cc-f96c-4914-8716-cf2800586e9e
+  command_content: '## Objective
+
+    Draft a comprehensive system design specification for the library management system,
+    detailing architecture, microservices boundaries, data flow, integration points,
+    technology stack, security, and scalability. This document will serve as the technical
+    blueprint and must be stored in the designated Confluence artifact path for traceability
+    and approval.
+
+
+    ## Sub-tasks
+
+    1. Review all functional and non-functional requirements for the library management
+    system.
+
+    2. Define the overall system architecture, including high-level diagrams and component
+    interactions.
+
+    3. Specify microservices boundaries, describing the responsibilities and APIs
+    of each service.
+
+    4. Design data flow between services, including event-driven patterns and data
+    storage choices.
+
+    5. Identify and document all integration points with external systems or services.
+
+    6. Select and justify the technology stack for frontend, backend, data, messaging,
+    and deployment.
+
+    7. Analyze and document security considerations, including authentication, authorization,
+    data protection, and compliance.
+
+    8. Plan for scalability, outlining strategies for horizontal scaling, load balancing,
+    and resilience.
+
+    9. Consolidate all findings into a structured design document.
+
+    10. Store the completed specification in Confluence at ''specs/library-management/design.md''.
+
+    11. Notify technical leads for review and incorporate feedback until approval
+    is granted.
+
+
+    ## Tools & Techniques
+
+    - Use Confluence MCP integration to store and version the design document.
+
+    - Apply architecture design, microservices boundary definition, and security analysis
+    methodologies.
+
+    - Use standard diagramming tools for architecture visuals.
+
+
+    ## Output
+
+    - Artifact: ''specs/library-management/design.md'' in Confluence, formatted as
+    a structured markdown document with diagrams and tables as needed.
+
+
+    ## Definition of Done
+
+    - The system design specification is complete, reviewed, and explicitly approved
+    by technical leads in Confluence.'
+  depends_on: []
+  description: Create a detailed system design document outlining the architecture,
+    microservices boundaries, data flow, and integration points for the library management
+    system. Specify technology stack choices, security considerations, and scalability
+    strategies, storing the design in the designated artifact path.
+  exit_gate: System design specification is complete and approved by technical leads.
+  hitl_after_step: false
+  hook_slug: null
+  id: step_2
+  name: Draft System Design Specification
+  skill_slug: null
+- agent_slug: null
+  artifact_name: specs/library-management/user-stories.md
+  assets:
+  - asset_type: agent
+    enrichment_status: null
+    name: ''
+    slug: bmad-agent-analyst
+    workflow_asset_id: 6bd7486c-b166-47f4-ac33-9e9f822c241b
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: user_story_authoring_skill
+    workflow_asset_id: 75b5d752-7572-48a8-9f30-ba256b89ae6d
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: acceptance_criteria_authoring_skill
+    workflow_asset_id: df0f18f9-40ab-42b8-a966-a69c44f6eaa4
+  - asset_type: mcp_server
+    enrichment_status: null
+    name: ''
+    slug: azure_devops_mcp_server
+    workflow_asset_id: 4102cb01-8dc2-43cb-83da-7bf0fc2769f6
+  - asset_type: mcp_server
+    enrichment_status: null
+    name: ''
+    slug: confluence_mcp_server
+    workflow_asset_id: 749195cc-f96c-4914-8716-cf2800586e9e
+  command_content: "1. **Objective** — Break down high-level requirements for the\
+    \ library management system into actionable user stories, each with clear acceptance\
+    \ criteria, covering all major modules (book cataloging, member management, lending\
+    \ workflows, reporting). Ensure traceability and implementation readiness by documenting\
+    \ these in both a versioned spec artifact and Azure DevOps.\n\n2. **Sub-tasks**\
+    \ —\n   1. Review the requirements documentation and identify all major features\
+    \ and modules.\n   2. Decompose each feature into granular user stories, ensuring\
+    \ coverage of all core workflows and edge cases.\n   3. For each user story, author\
+    \ precise acceptance criteria using the Given/When/Then format.\n   4. Prioritize\
+    \ and group user stories by module and implementation sequence.\n   5. Document\
+    \ all user stories and acceptance criteria in `specs/library-management/user-stories.md`.\n\
+    \   6. Create corresponding work items in Azure DevOps for each user story, ensuring\
+    \ acceptance criteria are included in the work item description or acceptance\
+    \ criteria field.\n   7. Link user stories to parent requirements or epics for\
+    \ traceability.\n   8. Cross-reference the user stories artifact in Confluence\
+    \ for stakeholder visibility.\n   9. Validate that all major features are represented\
+    \ and that acceptance criteria are complete and unambiguous.\n\n3. **Tools & Techniques**\
+    \ — Use the 'user story authoring' and 'acceptance criteria authoring' skills.\
+    \ Leverage Azure DevOps MCP integration to create and update work items. Use Confluence\
+    \ MCP integration to cross-reference or link documentation. Apply best practices\
+    \ for requirements decomposition and traceability.\n\n4. **Output** — The finalized\
+    \ user stories and acceptance criteria saved in `specs/library-management/user-stories.md`,\
+    \ with all stories tracked as work items in Azure DevOps and cross-referenced\
+    \ in Confluence.\n\n5. **Definition of Done** — All major features have user stories\
+    \ with clear acceptance criteria, each documented in Azure DevOps and linked for\
+    \ traceability. The artifact is complete, versioned, and accessible to all stakeholders."
+  depends_on: []
+  description: Break down the requirements into actionable user stories covering core
+    modules such as book cataloging, member management, lending workflows, and reporting.
+    Each story should include clear acceptance criteria and be tracked in Azure DevOps
+    for implementation planning.
+  exit_gate: All major features have user stories with acceptance criteria documented
+    in Azure DevOps.
+  hitl_after_step: false
+  hook_slug: null
+  id: step_3
+  name: Define User Stories and Acceptance Criteria
+  skill_slug: null
+- agent_slug: null
+  artifact_name: docs/architecture/decisions/adr-001.md
+  assets:
+  - asset_type: agent
+    enrichment_status: null
+    name: ''
+    slug: bmad-agent-architect
+    workflow_asset_id: a6e5a72a-ef15-40ef-9213-1f5bb04b10fe
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: architecture_decision_documentation_skill
+    workflow_asset_id: f4587788-bcbc-4963-a01f-b8cc20eb2d6b
+  command_content: "**Objective** — Document and formalize all key architecture decisions\
+    \ for the library management system, ensuring traceability and governance for\
+    \ future reference and compliance.\n\n1. **Sub-tasks**\n   1. Review project requirements,\
+    \ constraints, and technology stack options.\n   2. Identify and evaluate critical\
+    \ architecture decisions (e.g., microservices vs. monolith, database selection,\
+    \ authentication mechanisms).\n   3. For each decision, document the context,\
+    \ considered alternatives, rationale, and consequences using the project’s ADR\
+    \ template.\n   4. Save the completed ADR as `docs/architecture/decisions/adr-001.md`\
+    \ in the repository.\n   5. Push the ADR file to the Azure DevOps repository for\
+    \ version control and traceability.\n   6. Link or reference the ADR in Confluence\
+    \ under the architecture decisions section for visibility to all stakeholders.\n\
+    \   7. Notify the architecture review board and coordinate review/sign-off.\n\
+    \   8. Update the ADR with any feedback or required amendments until approval\
+    \ is granted.\n\n2. **Tools & Techniques**\n   - Use the official ADR markdown\
+    \ template.\n   - Leverage Azure DevOps for file management and versioning.\n\
+    \   - Use Confluence for documentation linkage and stakeholder visibility.\n \
+    \  - Apply best practices in architecture decision documentation.\n\n3. **Output**\n\
+    \   - Artifact: `docs/architecture/decisions/adr-001.md` (Markdown format)\n \
+    \  - Location: Project repository and linked in Confluence.\n\n4. **Definition\
+    \ of Done**\n   - All key architecture decisions are clearly documented in the\
+    \ ADR, the file is present in the correct directory, linked in Confluence, and\
+    \ the architecture review board has signed off."
+  depends_on: []
+  description: Document key architecture decisions, such as the use of microservices,
+    database selection, and authentication mechanisms, in an ADR following the project's
+    format. Store the ADR in the architecture decisions directory for future reference
+    and governance.
+  exit_gate: Architecture decisions are documented and signed off by the architecture
+    review board.
+  hitl_after_step: false
+  hook_slug: null
+  id: step_4
+  name: Create Architecture Decision Record
+  skill_slug: null
+- agent_slug: null
+  artifact_name: specs/library-management/design.md
+  assets:
+  - asset_type: agent
+    enrichment_status: null
+    name: ''
+    slug: bmad-agent-architect
+    workflow_asset_id: a6e5a72a-ef15-40ef-9213-1f5bb04b10fe
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: api_specification_skill
+    workflow_asset_id: e5806c08-5289-442f-a0f6-c8314c2d2085
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: api_design_review_skill
+    workflow_asset_id: 6ad58906-5d68-42bd-ad4f-63e39f694ceb
+  command_content: "1. **Objective** — Develop complete, reviewed OpenAPI 3.1 specifications\
+    \ for each core service in the library management system, ensuring all endpoints,\
+    \ schemas, and error handling are defined, and link these artifacts to Azure DevOps\
+    \ work items for traceability.\n\n2. **Sub-tasks** —\n   1. Identify all core\
+    \ services (e.g., catalog, members, lending, notifications) requiring API specifications.\n\
+    \   2. For each service, draft an OpenAPI 3.1 specification detailing endpoints,\
+    \ request/response schemas, authentication, and error handling standards.\n  \
+    \ 3. Review each API specification for completeness, consistency, and alignment\
+    \ with system requirements and best practices.\n   4. Store the finalized API\
+    \ specifications in `specs/library-management/design.md` within the project repository.\n\
+    \   5. Use Azure DevOps to create or update work items for each service, attaching\
+    \ or linking the relevant API spec section.\n   6. Add references to the API specs\
+    \ in Confluence design documentation for cross-team visibility.\n   7. Confirm\
+    \ all development tasks reference the correct API spec sections.\n\n3. **Tools\
+    \ & Techniques** — Use OpenAPI 3.1 standard, YAML/JSON editors, Azure DevOps MCP\
+    \ integration for work item management, Confluence MCP integration for documentation\
+    \ linking, and the API specification and API design review skills.\n\n4. **Output**\
+    \ — The consolidated API specifications document saved as `specs/library-management/design.md`,\
+    \ with links in Azure DevOps work items and Confluence pages.\n\n5. **Definition\
+    \ of Done** — All API specifications are complete, reviewed, stored in the designated\
+    \ artifact, and referenced by all relevant development tasks in Azure DevOps,\
+    \ with traceability established in Confluence."
+  depends_on: []
+  description: Define OpenAPI 3.1 specifications for each core service (e.g., catalog,
+    members, lending, notifications), detailing endpoints, request/response schemas,
+    and error handling standards. Store API specs in the appropriate design artifact
+    and link them in Azure DevOps work items.
+  exit_gate: API specifications are complete, reviewed, and referenced by development
+    tasks.
+  hitl_after_step: false
+  hook_slug: null
+  id: step_5
+  name: Develop API Specifications
+  skill_slug: null
+- agent_slug: null
+  artifact_name: specs/library-management/test-plan.md
+  assets:
+  - asset_type: agent
+    enrichment_status: null
+    name: ''
+    slug: plan_testing_strategy_agent
+    workflow_asset_id: 533b26ed-4acd-4249-ae7f-98c7c6177fd0
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: test_planning_skill
+    workflow_asset_id: 485eb029-553f-4d41-822c-10af45e08e3f
+  - asset_type: mcp_server
+    enrichment_status: null
+    name: ''
+    slug: azure_devops_mcp_server
+    workflow_asset_id: 4102cb01-8dc2-43cb-83da-7bf0fc2769f6
+  - asset_type: mcp_server
+    enrichment_status: null
+    name: ''
+    slug: confluence_mcp_server
+    workflow_asset_id: 749195cc-f96c-4914-8716-cf2800586e9e
+  command_content: '## Objective
+
+    Prepare a comprehensive test plan for the library management system, ensuring
+    coverage of unit, integration, and end-to-end scenarios, with traceability to
+    user stories and clear test data requirements. The plan must be reviewed and approved
+    by QA leads.
+
+
+    ## Sub-tasks
+
+    1. Gather all user stories and requirements from Azure DevOps and Confluence to
+    ensure full traceability.
+
+    2. Define the scope and objectives of testing for the library management system,
+    including in-scope and out-of-scope features.
+
+    3. Identify and document all test types: unit, integration, and end-to-end, specifying
+    coverage targets for each.
+
+    4. Detail test data requirements, including sample datasets, anonymization needs,
+    and data setup/teardown procedures.
+
+    5. Map each test scenario to its corresponding user story or requirement for traceability.
+
+    6. Specify the test environment(s), tools, and automation frameworks to be used.
+
+    7. Outline the test execution process, including entry/exit criteria, defect management,
+    and reporting.
+
+    8. Review the draft test plan with QA leads and incorporate their feedback.
+
+    9. Store the final, approved test plan as `specs/library-management/test-plan.md`
+    in the designated repository.
+
+
+    ## Tools & Techniques
+
+    - Use Azure DevOps APIs to retrieve user stories and requirements for traceability
+    mapping.
+
+    - Use Confluence to reference or link to supporting documentation.
+
+    - Apply structured test planning and test-case authoring methodologies.
+
+
+    ## Output
+
+    - Artifact: `specs/library-management/test-plan.md` (Markdown format)
+
+    - Location: Project repository under `specs/library-management/`
+
+
+    ## Definition of Done
+
+    The test plan is reviewed and approved by QA leads, with documented traceability
+    to user stories and clear coverage targets, and is stored in the specified artifact
+    location.'
+  depends_on: []
+  description: Prepare a comprehensive test plan covering unit, integration, and end-to-end
+    scenarios for the library management system. Include test data requirements, coverage
+    targets, and traceability to user stories, and store the plan in the test plan
+    artifact.
+  exit_gate: Test plan is reviewed and approved by QA leads.
+  hitl_after_step: false
+  hook_slug: null
+  id: step_6
+  name: Write Test Plan
+  skill_slug: null
+- agent_slug: null
+  artifact_name: N/A (code repository in Azure DevOps)
+  assets:
+  - asset_type: agent
+    enrichment_status: null
+    name: ''
+    slug: bmad-agent-dev
+    workflow_asset_id: 90dc3105-f977-4a86-876a-1e7a52b658d9
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: api_contract_check_skill
+    workflow_asset_id: b584b794-3475-4c4d-a8db-de97b919d6dd
+  - asset_type: mcp_server
+    enrichment_status: null
+    name: ''
+    slug: azure_devops_mcp_server
+    workflow_asset_id: 4102cb01-8dc2-43cb-83da-7bf0fc2769f6
+  command_content: '**Objective** — Implement the core backend microservices for catalog
+    management, member management, and lending workflows, ensuring all code aligns
+    with approved API specifications and architecture decisions, and push all work
+    to Azure DevOps for traceability and automation.
+
+
+    **Sub-tasks:**
+
+    1. Review the latest API specifications and architecture decision records for
+    catalog, member, and lending services.
+
+    2. Set up the backend project structure for each microservice using the chosen
+    technology stack (e.g., Node.js, Java/Spring Boot).
+
+    3. Implement core business logic, data models, and service endpoints for each
+    microservice, strictly adhering to the API contracts.
+
+    4. Write initial unit tests for all implemented endpoints and business logic,
+    ensuring coverage for both happy-path and edge cases.
+
+    5. Run all unit tests locally and resolve any failures.
+
+    6. Conduct an API contract check to verify that implementations match the specifications.
+
+    7. Commit and push all code, including tests, to the designated Azure DevOps repository/branch.
+
+    8. Document any deviations or technical decisions in the codebase and update Confluence
+    if required.
+
+
+    **Tools & Techniques:**
+
+    - Use Azure DevOps for source control and code pushes.
+
+    - Follow spec-driven development practices and API contract validation tools.
+
+    - Use the appropriate backend framework CLI and testing libraries.
+
+
+    **Output:**
+
+    - All backend microservice code and unit tests committed to the Azure DevOps repository
+    (no separate artifact; codebase is the output).
+
+
+    **Definition of Done:**
+
+    - All core backend services are implemented, committed, and pushed to Azure DevOps.
+
+    - All initial unit tests pass successfully.
+
+    - Implementation is verified against API specifications and architecture decisions.'
+  depends_on: []
+  description: Develop the backend microservices for catalog management, member management,
+    and lending workflows using the chosen technology stack. Push code to Azure DevOps,
+    ensuring alignment with the API specifications and architecture decisions.
+  exit_gate: Core backend services are implemented, committed, and pass initial unit
+    tests.
+  hitl_after_step: false
+  hook_slug: null
+  id: step_7
+  name: Implement Core Backend Services
+  skill_slug: null
+- agent_slug: null
+  artifact_name: N/A (frontend code repository in Azure DevOps)
+  assets:
+  - asset_type: agent
+    enrichment_status: null
+    name: ''
+    slug: bmad-agent-dev
+    workflow_asset_id: 90dc3105-f977-4a86-876a-1e7a52b658d9
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: frontend_development_skill
+    workflow_asset_id: 75f2e09f-9d77-4aa3-b6d5-7c6bbd3f77e4
+  command_content: 'Objective: Build the React-based frontend application for the
+    library management system, ensuring all required screens are implemented, integrated
+    with backend APIs, and code is committed to Azure DevOps for traceability and
+    collaboration.
+
+
+    Sub-tasks:
+
+    1. Review the frontend technical specification, wireframes, and API contracts
+    to confirm requirements and UI flows.
+
+    2. Set up the React project structure, including routing, state management, and
+    shared components.
+
+    3. Implement catalog browsing screens, member management interfaces, lending operations
+    workflows, and administrative dashboards as per the specification.
+
+    4. Integrate each screen with the corresponding backend APIs, handling authentication,
+    data fetching, error states, and loading indicators.
+
+    5. Conduct local testing to verify UI behavior, API connectivity, and feature
+    completeness for each module.
+
+    6. Commit code changes incrementally to the Azure DevOps frontend repository,
+    following branch and commit message conventions.
+
+    7. Push all feature branches to Azure DevOps and ensure traceability by linking
+    commits to relevant work items if required.
+
+    8. Notify the team (via Azure DevOps or other agreed channel) when the frontend
+    is feature-complete and ready for review.
+
+
+    Tools & Techniques: Use React (with hooks and context or Redux), Axios or Fetch
+    for API calls, Azure DevOps CLI or web UI for code commits and pushes, and follow
+    established frontend development and integration best practices.
+
+
+    Output: The complete, feature-rich frontend codebase, pushed to the Azure DevOps
+    repository under the appropriate branch(es).
+
+
+    Definition of Done: The frontend application implements all specified screens
+    and workflows, is fully integrated with backend APIs, passes local tests, and
+    all code is committed and pushed to Azure DevOps. The application is ready for
+    integration testing and meets the feature-complete criteria.'
+  depends_on: []
+  description: Develop the React-based frontend application, implementing screens
+    for catalog browsing, member management, lending operations, and administrative
+    dashboards. Integrate with backend APIs and commit code to Azure DevOps.
+  exit_gate: Frontend application is feature-complete and integrated with backend
+    APIs.
+  hitl_after_step: false
+  hook_slug: null
+  id: step_8
+  name: Build Frontend Application
+  skill_slug: null
+- agent_slug: null
+  artifact_name: N/A (test results in Azure DevOps)
+  assets:
+  - asset_type: agent
+    enrichment_status: null
+    name: ''
+    slug: conduct_unit_testing_agent
+    workflow_asset_id: 63d61479-cf46-434c-827d-457eb55d90f1
+  - asset_type: agent
+    enrichment_status: null
+    name: ''
+    slug: conduct_integration_testing_agent
+    workflow_asset_id: 89913041-aff2-4c3a-a258-21c222404417
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: test_result_tracking_skill
+    workflow_asset_id: 82bfb819-93a1-4a39-8f18-665ce6794efe
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: defect_triage_skill
+    workflow_asset_id: ae5990c6-c7c8-49d4-b08a-c19a49690ec2
+  - asset_type: mcp_server
+    enrichment_status: null
+    name: ''
+    slug: azure_devops_mcp_server
+    workflow_asset_id: 4102cb01-8dc2-43cb-83da-7bf0fc2769f6
+  command_content: 'Objective: Execute comprehensive unit and integration tests for
+    backend and frontend components of the library management system, ensuring all
+    core features and edge cases are validated. Track results and defects in Azure
+    DevOps for traceability and quality assurance.
+
+
+    Sub-tasks:
+
+    1. Identify all test cases for backend and frontend modules, ensuring coverage
+    of critical features and edge scenarios.
+
+    2. Execute unit tests for backend services (e.g., API endpoints, business logic,
+    data access) and frontend components (UI, state management).
+
+    3. Run integration tests to validate interactions between services, modules, and
+    external dependencies.
+
+    4. Collect and review test results, noting any failures or unexpected behaviors.
+
+    5. Log all test outcomes in Azure DevOps, associating results with relevant work
+    items and updating the test plan as needed.
+
+    6. For failed tests or defects, triage issues: assign severity, link to affected
+    features, and create/update Azure DevOps work items for remediation.
+
+    7. Coordinate with development teams to ensure defects are prioritized and addressed
+    promptly.
+
+    8. Re-run tests as necessary after fixes to confirm resolution.
+
+
+    Tools & Techniques: Use automated test frameworks (e.g., Jest, Mocha, JUnit, Selenium)
+    for execution; leverage Azure DevOps MCP tools for result tracking, work item
+    updates, and test plan management.
+
+
+    Output: Test results and defect records stored in Azure DevOps, linked to the
+    current iteration and relevant work items.
+
+
+    Definition of Done: All critical tests pass, defects are logged and triaged in
+    Azure DevOps, and the test plan reflects the current status of all features and
+    issues.'
+  depends_on: []
+  description: Execute unit and integration tests for both backend and frontend components,
+    ensuring coverage of all core features and edge cases. Track test results and
+    issues in Azure DevOps, updating the test plan as needed.
+  exit_gate: All critical tests pass and defects are triaged in Azure DevOps.
+  hitl_after_step: false
+  hook_slug: null
+  id: step_9
+  name: Perform Unit and Integration Testing
+  skill_slug: null
+- agent_slug: null
+  artifact_name: N/A (UAT results in Azure DevOps)
+  assets:
+  - asset_type: agent
+    enrichment_status: null
+    name: ''
+    slug: conduct_user_acceptance_testing_agent
+    workflow_asset_id: 641a2ec3-7040-498f-9da4-4e928e45e632
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: user_acceptance_testing_skill
+    workflow_asset_id: ecff73c5-1789-4946-b614-9c90e18ae5b2
+  - asset_type: mcp_server
+    enrichment_status: null
+    name: ''
+    slug: azure_devops_mcp_server
+    workflow_asset_id: 4102cb01-8dc2-43cb-83da-7bf0fc2769f6
+  - asset_type: mcp_server
+    enrichment_status: null
+    name: ''
+    slug: confluence_mcp_server
+    workflow_asset_id: 749195cc-f96c-4914-8716-cf2800586e9e
+  command_content: "1. **Objective** — Facilitate and execute User Acceptance Testing\
+    \ (UAT) with librarians and administrators to validate that the application library\
+    \ management system meets all documented requirements and user stories, ensuring\
+    \ stakeholder sign-off and resolution of critical issues.\n\n2. **Sub-tasks:**\n\
+    \   1. Schedule UAT sessions with identified librarians and administrators, ensuring\
+    \ all relevant user stories and acceptance criteria are covered.\n   2. Prepare\
+    \ and distribute UAT test scripts and scenarios based on the documented requirements\
+    \ and user stories in Confluence.\n   3. Guide participants through the UAT process,\
+    \ observing and recording their feedback, issues, and acceptance results in real\
+    \ time.\n   4. Log all identified issues, defects, or enhancement requests directly\
+    \ into Azure DevOps as work items, tagging them appropriately (e.g., 'UAT', 'Critical',\
+    \ 'Enhancement').\n   5. Track the resolution of all critical issues, coordinating\
+    \ with development teams as needed to ensure timely fixes.\n   6. Update Confluence\
+    \ with a summary of UAT results, including stakeholder feedback and sign-off status.\n\
+    \   7. Obtain formal sign-off from all key stakeholders once all critical issues\
+    \ are resolved.\n\n3. **Tools & Techniques:**\n   - Use Azure DevOps MCP integration\
+    \ for issue logging and tracking.\n   - Use Confluence MCP integration to reference\
+    \ requirements and update UAT documentation.\n   - Apply structured user acceptance\
+    \ testing methodology and stakeholder engagement best practices.\n\n4. **Output:**\n\
+    \   - All UAT results, feedback, and issues are logged in Azure DevOps as work\
+    \ items.\n   - UAT summary and sign-off status are documented in Confluence.\n\
+    \n5. **Definition of Done:**\n   - UAT is complete when all sessions are conducted,\
+    \ stakeholder sign-off is obtained, and all critical issues are resolved and closed\
+    \ in Azure DevOps."
+  depends_on: []
+  description: Organize UAT sessions with librarians and administrators to validate
+    that the system meets documented requirements and user stories. Capture feedback,
+    record acceptance results, and log any issues in Azure DevOps.
+  exit_gate: UAT is completed with stakeholder sign-off and all critical issues resolved.
+  hitl_after_step: false
+  hook_slug: null
+  id: step_10
+  name: Conduct User Acceptance Testing
+  skill_slug: null
+- agent_slug: null
+  artifact_name: N/A (deployment logs in Azure DevOps)
+  assets:
+  - asset_type: agent
+    enrichment_status: null
+    name: ''
+    slug: staging_deployment_orchestrator
+    workflow_asset_id: 7d066772-e7f5-4bbd-8e50-c47255ebb1c6
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: staging_deployment_skill
+    workflow_asset_id: d5a1a3dc-b978-4aa8-8f7f-0b147f5ef872
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: smoke_testing_skill
+    workflow_asset_id: abbe98fc-f925-470d-904f-7db85259c686
+  command_content: '**Objective:**
+
+    Deploy the application library management system to a staging environment that
+    mirrors production, using Azure DevOps CI/CD pipelines, and validate the deployment
+    by running smoke tests to ensure the environment is ready for further validation.
+
+
+    **Sub-tasks:**
+
+    1. Trigger the Azure DevOps CI/CD pipeline for the staging environment deployment,
+    ensuring the latest build artifacts are used.
+
+    2. Monitor the deployment process in Azure DevOps, capturing logs and status updates
+    for traceability.
+
+    3. Upon successful deployment, automatically initiate smoke tests covering core
+    application functionality (e.g., API health, UI load, database connectivity).
+
+    4. Collect and analyze smoke test results, identifying any failures or critical
+    issues.
+
+    5. If all smoke tests pass, mark the deployment as successful and notify the team
+    via Azure DevOps.
+
+    6. If any smoke test fails, halt further progression, log the failure, and trigger
+    rollback or remediation steps as per pipeline configuration.
+
+
+    **Tools & Techniques:**
+
+    - Use Azure DevOps MCP integration for pipeline orchestration, deployment monitoring,
+    and artifact management.
+
+    - Leverage automated smoke test scripts integrated into the CI/CD pipeline.
+
+    - Follow best practices for deployment validation and rollback handling.
+
+
+    **Output:**
+
+    - Deployment logs and smoke test results, accessible in Azure DevOps under the
+    staging pipeline run.
+
+
+    **Definition of Done:**
+
+    - The staging deployment completes successfully and all smoke tests pass, with
+    results and logs available in Azure DevOps. The step is not complete if any smoke
+    test fails or the deployment is not successful.'
+  depends_on: []
+  description: Deploy the application library management system to a staging environment
+    that mirrors production, using automated CI/CD pipelines in Azure DevOps. Perform
+    smoke tests and validate deployment success.
+  exit_gate: Staging deployment is successful and smoke tests pass.
+  hitl_after_step: false
+  hook_slug: null
+  id: step_11
+  name: Deploy to Staging Environment
+  skill_slug: null
+- agent_slug: null
+  artifact_name: N/A (production deployment logs in Azure DevOps)
+  assets:
+  - asset_type: agent
+    enrichment_status: null
+    name: ''
+    slug: bmad-agent-dev
+    workflow_asset_id: 90dc3105-f977-4a86-876a-1e7a52b658d9
+  - asset_type: skill
+    enrichment_status: null
+    name: ''
+    slug: production_monitoring_and_alerting_skill
+    workflow_asset_id: f9d68612-868c-4ce0-b46b-e126192c8e39
+  - asset_type: hook
+    enrichment_status: null
+    name: ''
+    slug: on_production_deploy_hook
+    workflow_asset_id: f853b8b3-ed0f-4523-bc07-73b6c3a3eea5
+  - asset_type: mcp_server
+    enrichment_status: null
+    name: ''
+    slug: azure_devops_mcp_server
+    workflow_asset_id: 4102cb01-8dc2-43cb-83da-7bf0fc2769f6
+  command_content: "1. **Objective** — Deploy the application library management system\
+    \ to the production environment using a safe, automated strategy (blue-green or\
+    \ canary) via Azure DevOps, and establish robust monitoring and alerting to ensure\
+    \ SLA compliance.\n\n2. **Sub-tasks** —\n   1. Confirm production readiness by\
+    \ reviewing pre-launch validation results and stakeholder sign-off.\n   2. Choose\
+    \ and configure the deployment strategy (blue-green or canary) based on risk profile\
+    \ and traffic patterns.\n   3. Initiate production deployment using Azure DevOps\
+    \ pipelines, ensuring zero-downtime cutover.\n   4. Monitor deployment logs and\
+    \ system health metrics (CPU, memory, latency, error rates) in real-time during\
+    \ rollout.\n   5. Track user activity and validate that core workflows are functioning\
+    \ as expected post-deployment.\n   6. Set up automated alerting for critical issues\
+    \ (e.g., high error rates, service downtime, SLA breaches) using Azure DevOps\
+    \ monitoring integrations.\n   7. If anomalies or failures are detected, coordinate\
+    \ rollback or mitigation actions per the defined playbook.\n   8. Document deployment\
+    \ outcomes and monitoring status in Azure DevOps and Confluence for traceability.\n\
+    \n3. **Tools & Techniques** — Use Azure DevOps for deployment orchestration, log\
+    \ aggregation, and alerting. Apply blue-green or canary deployment methodologies.\
+    \ Leverage built-in or integrated monitoring dashboards. Document results in Confluence.\n\
+    \n4. **Output** — Production deployment logs and monitoring status, stored in\
+    \ Azure DevOps and referenced in Confluence.\n\n5. **Definition of Done** — The\
+    \ system is live in production, actively monitored, alerting is operational, and\
+    \ all SLA targets are met. Deployment and monitoring status are documented for\
+    \ audit and traceability."
+  depends_on: []
+  description: Deploy the system to the production environment using blue-green or
+    canary deployment strategies via Azure DevOps. Monitor system health, error rates,
+    and user activity, and establish alerting for critical issues.
+  exit_gate: Production deployment is live, monitored, and meets SLA targets.
+  hitl_after_step: false
+  hook_slug: null
+  id: step_12
+  name: Release to Production and Monitor
+  skill_slug: null
+tools:
+  git:
+    default_branch: main
+    provider: github
+    repo: divyavaniruttala/test-workflow-export
+    trigger_events:
+    - push
+    - pull_request
+    webhook_path: git-e0ac33d51bcd-7c393c5e

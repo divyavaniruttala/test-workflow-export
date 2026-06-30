@@ -1,0 +1,53 @@
+{
+  "placeholder_scan": {
+    "passed": true,
+    "hit_count": 0,
+    "hits": []
+  },
+  "quality_score": {
+    "total_score": 85,
+    "passed": true,
+    "threshold": 80,
+    "checks": [
+      {
+        "name": "tech_stack_terms",
+        "score": 20,
+        "max_score": 20,
+        "detail": "No tech stack terms provided \u2014 check skipped (full score)"
+      },
+      {
+        "name": "glob_patterns_valid",
+        "score": 20,
+        "max_score": 20,
+        "detail": "No repo file paths provided \u2014 check skipped (full score)"
+      },
+      {
+        "name": "domain_terminology",
+        "score": 15,
+        "max_score": 15,
+        "detail": "No domain terms provided \u2014 check skipped (full score)"
+      },
+      {
+        "name": "no_placeholders",
+        "score": 0,
+        "max_score": 15,
+        "detail": "7 unresolved placeholder(s) found"
+      },
+      {
+        "name": "cross_refs_resolve",
+        "score": 15,
+        "max_score": 15,
+        "detail": "All slug references resolve"
+      },
+      {
+        "name": "project_paths_cited",
+        "score": 15,
+        "max_score": 15,
+        "detail": "No repo file paths provided \u2014 check skipped (full score)"
+      }
+    ],
+    "errors": [
+      "7 unresolved placeholders \u2014 run placeholder_scanner for details"
+    ]
+  }
+}

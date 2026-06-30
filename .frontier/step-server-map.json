@@ -1,0 +1,62 @@
+{
+  "step_1": [
+    "frontier",
+    "jira",
+    "frontier-shield"
+  ],
+  "step_2": [
+    "frontier",
+    "jira",
+    "frontier-shield"
+  ],
+  "step_3": [
+    "frontier",
+    "jira",
+    "github"
+  ],
+  "step_4": [
+    "frontier",
+    "jira"
+  ],
+  "step_5": [
+    "frontier",
+    "jira",
+    "github"
+  ],
+  "step_6": [
+    "frontier",
+    "jira",
+    "playwright",
+    "frontier-shield"
+  ],
+  "step_7": [
+    "frontier",
+    "jira",
+    "github"
+  ],
+  "step_8": [
+    "frontier",
+    "jira",
+    "github"
+  ],
+  "step_9": [
+    "frontier",
+    "jira"
+  ],
+  "step_10": [
+    "frontier",
+    "jira"
+  ],
+  "step_11": [
+    "frontier",
+    "jira",
+    "playwright",
+    "frontier-shield"
+  ],
+  "step_12": [
+    "frontier",
+    "jira",
+    "playwright",
+    "frontier-shield"
+  ]
+}

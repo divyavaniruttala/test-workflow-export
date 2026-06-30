@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "export_version": "1",
+  "kit_version": "1.0.0",
+  "generated_at": "2026-06-30T17:39:12.987909+00:00",
+  "project_id": "e0ac33d5-1bcd-4af6-8c4f-81832ad7f54e",
+  "project_name": "Demo",
+  "customer_id": "9b10891c-bf32-4f06-94f8-95f3eda08ce3",
+  "customer_name": "9b10891c-bf32-4f06-94f8-95f3eda08ce3",
+  "overall_status": "passed",
+  "target_ides": [
+    "claude-code"
+  ],
+  "shield_enabled": true,
+  "ide_results": {
+    "claude-code": {
+      "status": "passed",
+      "score": 85,
+      "file_count": 2,
+      "errors": []
+    }
+  },
+  "assets": [
+    {
+      "slug": "staging_deployment_orchestrator",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "bmad-agent-dev",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "conduct_user_acceptance_testing_agent",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "plan_testing_strategy_agent",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "bmad-agent-analyst",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "conduct_integration_testing_agent",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "conduct_unit_testing_agent",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "bmad-agent-architect",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "requirements_gathering_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "user_persona_definition_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "stakeholder_interview_facilitation_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "system_design_specification_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "user_story_authoring_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "acceptance_criteria_authoring_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "architecture_decision_documentation_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "api_specification_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "api_design_review_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "test_planning_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "api_contract_check_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "frontend_development_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "test_result_tracking_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "defect_triage_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "user_acceptance_testing_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "staging_deployment_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "smoke_testing_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    },
+    {
+      "slug": "production_monitoring_and_alerting_skill",
+      "type": "agent",
+      "version": "1.0.0",
+      "tier": "project",
+      "lineage": "platform\u2192customer\u2192project",
+      "source_ref": ""
+    }
+  ],
+  "validation_summary": {
+    "p1_status": "completed",
+    "p1_blocking_issues": 0,
+    "p1_warnings": 7,
+    "p1_coverage_percent": 0.0
+  }
+}

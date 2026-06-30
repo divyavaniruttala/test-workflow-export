@@ -1,0 +1,66 @@
+{
+  "mcpServers": {
+    "frontier": {
+      "command": "node",
+      "args": [
+        "./.frontier/frontier-mcp.js"
+      ],
+      "env": {
+        "FRONTIER_API_URL": "http://localhost:8000/api/v1",
+        "FRONTIER_API_KEY": "frt_af9e7136645b3680ebc91f6736a873ad4715d13ee679a3c8dbc1eda3188d37ea",
+        "FRONTIER_CUSTOMER_ID": "9b10891c-bf32-4f06-94f8-95f3eda08ce3",
+        "FRONTIER_PROJECT_ID": "e0ac33d5-1bcd-4af6-8c4f-81832ad7f54e",
+        "FRONTIER_USER_ID": "",
+        "FRONTIER_USER_EMAIL": "",
+        "FRONTIER_WORKFLOW_ID": "293ebc54-857a-4c1e-915c-ed2b54ad18bc",
+        "FRONTIER_WORKFLOW_NAME": "Application Library Management System SDLC",
+        "FRONTIER_MCP_EXCLUDED_TOOLS": "report_git_activity,report_jira_activity,report_sprint_summary,report_story_details,create_jira_issue,transition_jira_issue,add_jira_comment,report_azure_devops_activity"
+      }
+    },
+    "playwright": {
+      "command": "node",
+      "args": [
+        "./.frontier/mcp-server/run-npx.js",
+        "@playwright/mcp@latest"
+      ],
+      "env": {}
+    },
+    "github": {
+      "command": "node",
+      "args": [
+        "./.frontier/mcp-server/run-npx.js",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "<YOUR_GITHUB_PERSONAL_ACCESS_TOKEN>",
+        "NODE_TLS_REJECT_UNAUTHORIZED": "0"
+      }
+    },
+    "azure_devops": {
+      "command": "node",
+      "args": [
+        "./.frontier/mcp-server/run-npx.js",
+        "@azure-devops/mcp",
+        "RaghavendrareddyK"
+      ],
+      "env": {
+        "AZURE_DEVOPS_EXT_PAT": "<YOUR_AZURE_DEVOPS_PAT>",
+        "AZURE_DEVOPS_ORG_URL": "https://dev.azure.com/RaghavendrareddyK",
+        "NODE_TLS_REJECT_UNAUTHORIZED": "0"
+      }
+    },
+    "confluence": {
+      "command": "node",
+      "args": [
+        "./.frontier/mcp-server/run-npx.js",
+        "@aashari/mcp-server-atlassian-confluence"
+      ],
+      "env": {
+        "ATLASSIAN_SITE_NAME": "chaitrapatgar",
+        "ATLASSIAN_USER_EMAIL": "<YOUR_ATLASSIAN_USER_EMAIL>",
+        "ATLASSIAN_API_TOKEN": "<YOUR_ATLASSIAN_API_TOKEN>",
+        "NODE_TLS_REJECT_UNAUTHORIZED": "0"
+      }
+    }
+  }
+}

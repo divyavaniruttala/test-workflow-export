@@ -61,6 +61,24 @@
         "ATLASSIAN_API_TOKEN": "<YOUR_ATLASSIAN_API_TOKEN>",
         "NODE_TLS_REJECT_UNAUTHORIZED": "0"
       }
+    },
+    "frontier-shield": {
+      "command": "node",
+      "args": [
+        "./.frontier/shield-mcp.js"
+      ],
+      "env": {
+        "SHIELD_CONTROL_PLANE_URL": "http://127.0.0.1:9001",
+        "SHIELD_PDS_URL": "http://127.0.0.1:9010",
+        "SHIELD_TENANT_ID": "d75c8393-b6f7-48bd-a05b-d85b1be9dc5f",
+        "SHIELD_FAIL_MODE": "closed",
+        "SHIELD_PROJECT_ID": "00e81af7-456d-4b8e-bfb8-70b805ba24a5",
+        "SHIELD_SCOPE_ID": "473a2f56-160e-4d54-9ebe-e4541a839b5a"
+      },
+      "alwaysAllow": [
+        "shield_decide",
+        "shield_status"
+      ]
     }
   }
 }

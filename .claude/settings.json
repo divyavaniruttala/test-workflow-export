@@ -7,7 +7,15 @@
     "FRONTIER_USER_EMAIL": "",
     "FRONTIER_WORKFLOW_ID": "293ebc54-857a-4c1e-915c-ed2b54ad18bc",
     "FRONTIER_WORKFLOW_NAME": "Application Library Management System SDLC",
-    "FRONTIER_BASE_URL": "http://localhost:8000"
+    "FRONTIER_BASE_URL": "http://localhost:8000",
+    "SHIELD_PDS_URL": "",
+    "SHIELD_TENANT_ID": "d75c8393-b6f7-48bd-a05b-d85b1be9dc5f",
+    "SHIELD_PROJECT_ID": "00e81af7-456d-4b8e-bfb8-70b805ba24a5",
+    "SHIELD_SCOPE_ID": "473a2f56-160e-4d54-9ebe-e4541a839b5a",
+    "SHIELD_AGENT_ID": "",
+    "SHIELD_API_TOKEN": "",
+    "SHIELD_FAIL_MODE": "closed",
+    "SHIELD_ACTOR_EMAIL": ""
   },
   "permissions": {
     "deny": [
@@ -43,6 +51,15 @@
     ],
     "UserPromptSubmit": [
       {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .frontier/shield-hook.js UserPromptSubmit"
+          }
+        ]
+      },
+      {
         "hooks": [
           {
             "type": "command",
@@ -62,6 +79,15 @@
       }
     ],
     "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .frontier/shield-hook.js PostToolUse"
+          }
+        ]
+      },
       {
         "matcher": "Bash",
         "hooks": [
@@ -90,6 +116,17 @@
             "type": "command",
             "command": "node \".claude/hooks/caveman-activate.js\"",
             "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .frontier/shield-hook.js PreToolUse"
           }
         ]
       }

@@ -1,0 +1,23 @@
+# Frontier Shield bootstrap config (ADR-040). Generated at export time.
+# WARNING: URLs below point to localhost — only valid for local development.
+# Set SHIELD_PUBLIC_CONTROL_PLANE_URL and SHIELD_PUBLIC_BUNDLE_SVC_URL for
+# production exports so developers' machines can reach the Shield control plane.
+shield_version: 1
+pds_url: http://127.0.0.1:9010
+control_plane_url: http://127.0.0.1:9001
+bundle_svc_url: http://127.0.0.1:9001/bundles
+policy_bundle_url: http://127.0.0.1:9001/bundles/v1/policies/bundle?tenant_id=d75c8393-b6f7-48bd-a05b-d85b1be9dc5f
+signing_pubkey_url: http://127.0.0.1:9001/bundles/v1/policies/bundle/pubkey
+signer_key_id: ed25519:adca9a28bb452c88
+tenant_id: d75c8393-b6f7-48bd-a05b-d85b1be9dc5f
+project_id: 00e81af7-456d-4b8e-bfb8-70b805ba24a5
+scope_id: 473a2f56-160e-4d54-9ebe-e4541a839b5a
+fail_mode: closed
+guards:
+  - prompt_guard
+  - file_access_guard
+  - command_guard
+  - mcp_tool_guard
+  - output_guard
+  - approval_workflow
+  - audit_forensics

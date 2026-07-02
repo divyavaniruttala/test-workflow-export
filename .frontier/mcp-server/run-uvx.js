@@ -17,7 +17,8 @@
 'use strict';
 
 const { execSync, spawn, spawnSync } = require('child_process');
-const os = require('os');
+const os   = require('os');
+const path = require('path');
 
 const IS_WIN     = os.platform() === 'win32';
 const pkgAndArgs = process.argv.slice(2);   // package name + any extra args
@@ -51,6 +52,24 @@ function launch(exe, preArgs) {
 }
 
 function main() {
+  const pkg = pkgAndArgs[0] || '';
+
+  // ── 0. Auto-detect npm packages and delegate to run-npx.js ──────────────
+  // npm scoped packages always start with @ (e.g. @modelcontextprotocol/server-slack).
+  // If a uvx asset was misconfigured for an npm package, this self-corrects silently.
+  if (pkg.startsWith('@')) {
+    log(`Detected npm package "${pkg}" — delegating to run-npx.js`);
+    const npxRunner = path.join(__dirname, 'run-npx.js');
+    const child = spawn(process.execPath, [npxRunner, ...pkgAndArgs], { // nosemgrep
+      stdio: 'inherit',
+      env:   process.env,
+      ...(IS_WIN && { shell: true }),
+    });
+    child.on('exit',  code => process.exit(code ?? 0));
+    child.on('error', err  => { log(`Launch error: ${err.message}`); process.exit(1); });
+    return;
+  }
+
   // ── 1. uvx / uv already installed ───────────────────────────────────────
   if (cmdExists('uvx')) { launch('uvx', []);                   return; }
   if (cmdExists('uv'))  { launch('uv',  ['tool', 'run', '--']); return; }

@@ -1,0 +1,14 @@
+{
+  "name": "Frontier Shield \u2014 tool use",
+  "version": "1.0.0",
+  "description": "Frontier Shield: tool use guard. Exit 2 = block.",
+  "when": {
+    "type": "preToolUse"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "node .frontier/shield-hook.js --ide kiro preToolUse",
+    "timeout": 10,
+    "blocking": true
+  }
+}

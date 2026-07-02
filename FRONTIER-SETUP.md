@@ -166,24 +166,15 @@ themselves require only Node.
 ## Assets in this workflow
 
 ### Skills (auto-triggered by Claude based on context)
-- **requirements_gathering_skill**: 
-- **user_persona_definition_skill**: 
-- **stakeholder_interview_facilitation_skill**: 
-- **system_design_specification_skill**: 
-- **user_story_authoring_skill**: 
-- **acceptance_criteria_authoring_skill**: 
-- **architecture_decision_documentation_skill**: 
-- **api_specification_skill**: 
-- **api_design_review_skill**: 
-- **test_planning_skill**: 
-- **api_contract_check_skill**: 
-- **frontend_development_skill**: 
-- **test_result_tracking_skill**: 
-- **defect_triage_skill**: 
-- **user_acceptance_testing_skill**: 
-- **staging_deployment_skill**: 
-- **smoke_testing_skill**: 
-- **production_monitoring_and_alerting_skill**: 
+- **error_handling_and_retry_specification_skill**: 
+- **resilience_pattern_implementation_skill**: 
+- **api_usage_documentation_skill**: 
+- **typed_client_wrapper_skill**: 
+- **monitoring_alert_configuration_skill**: 
+- **end_to_end_integration_testing_skill**: 
+- **api_contract_review_skill**: 
+- **mock_server_setup_skill**: 
+- **secrets_management_skill**: 
 
 ### Commands (user-invoked slash commands — type /slug in your IDE)
 _No commands configured._

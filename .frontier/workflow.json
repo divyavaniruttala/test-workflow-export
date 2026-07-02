@@ -1,6 +1,6 @@
 {
-  "workflow_id": "293ebc54-857a-4c1e-915c-ed2b54ad18bc",
-  "workflow_name": "Application Library Management System SDLC",
+  "workflow_id": "d9dc2620-060a-47f7-8441-0874dee0eaec",
+  "workflow_name": "Third-Party API Integration Workflow",
   "frontier_url": "http://localhost:8000",
-  "api_key": "frt_af9e7136645b3680ebc91f6736a873ad4715d13ee679a3c8dbc1eda3188d37ea"
+  "api_key": "frt_ac9b92615f1338351d3995ba555aeb36f4a785afa490c09057b4aecd567a9d46"
 }

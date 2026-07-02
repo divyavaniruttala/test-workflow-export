@@ -12,7 +12,6 @@ echo "  1. Verify Python 3.10+:  python3 --version"
 echo "  2. Verify Node 18+:      node --version"
 echo "  3. Verify Git:           git --version"
 echo "  4. Run this script:      bash hooks/post-install.sh  (you are here)"
-echo "  5. Validate the kit:     python3 validate-kit.py"
 echo ""
 
 WARNINGS=0
@@ -50,7 +49,7 @@ if [ -f "FRONTIER-MANIFEST.json" ]; then
   echo "Kit status:    $STATUS"
   echo "Quality score: $SCORE/100"
   if [ "$STATUS" = "needs_review" ]; then
-    echo "  ⚠️  Some checks need review — run: python3 validate-kit.py"
+    echo "  ⚠️  Some checks need review — see FRONTIER-MANIFEST.md for details"
     WARNINGS=$((WARNINGS + 1))
   fi
 fi

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Frontier Shield \u2014 prompt",
+      "description": "Frontier Shield: prompt guard. Exit 2 = block.",
+      "trigger": "UserPromptSubmit",
+      "blocking": true,
+      "action": {
+        "type": "command",
+        "command": "node .frontier/shield-hook.js --ide kiro promptSubmit"
+      }
+    }
+  ]
+}

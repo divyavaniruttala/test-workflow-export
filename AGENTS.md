@@ -1,84 +1,122 @@
-# Application Library Management System SDLC
+# Third-Party API Integration Workflow
 
-A structured 12-step SDLC workflow for designing and building a greenfield application library management system, leveraging spec-driven development and integrating with Azure DevOps and Confluence for traceability and automation.
-
-## Staging Deployment Orchestrator
-Orchestrate the deployment to staging, run smoke tests, and determine if the deployment is successful or requires remediation.
-
-## BMad Developer Agent (Amelia)
-Senior software engineer for story execution and code implementation. Use when the user asks to talk to Amelia or requests the developer agent.
-
-## Conduct User Acceptance Testing Agent
-Handles the 'Conduct User Acceptance Testing' step of the workflow
-
-## Plan Testing Strategy Agent
-Handles the 'Plan Testing Strategy' step of the workflow
-
-## BMad Analyst Agent (Mary)
-Strategic business analyst and requirements expert. Use when the user asks to talk to Mary or requests the business analyst.
-
-## Conduct Integration Testing Agent
-Handles the 'Conduct Integration Testing' step of the workflow
-
-## Conduct Unit Testing Agent
-Handles the 'Conduct Unit Testing' step of the workflow
+A structured 9-step workflow for integrating a third-party API into the Demo project, covering contract review, mock server setup, typed client wrapper implementation, robust error handling, retry and circuit-breaker logic, end-to-end testing, secrets management, API usage documentation, and production enablement gated by monitoring alerts.
 
 ## BMad Architect Agent (Winston)
 System architect and technical design leader. Use when the user asks to talk to Winston or requests the architect.
 
-## Requirements Gathering
-Step-by-step procedure for gathering and documenting project requirements.
+## Implement Coding Conventions Agent
+Handles the 'Implement Coding Conventions' step of the workflow
 
-## User Persona Definition
-Reusable methodology for defining and documenting user personas.
+## Conduct Integration Testing Agent
+Handles the 'Conduct Integration Testing' step of the workflow
 
-## Stakeholder Interview Facilitation
-Reusable playbook for facilitating stakeholder interviews and capturing key information.
+## BMad Developer Agent (Amelia)
+Senior software engineer for story execution and code implementation. Use when the user asks to talk to Amelia or requests the developer agent.
 
-## System Design Specification
-Step-by-step procedure for creating a detailed system design specification, covering architecture, microservices, data flow, integrations, technology stack, security, and scalability.
+## Mock Server Orchestrator
+Oversee the mock server setup process, ensure all endpoints are covered, responses match the spec, and document the setup for developer use.
 
-## User Story Authoring
-Break down requirements into granular, actionable user stories for each feature/module.
+## Backend Developer
+Implement assigned backend stories to the team's standards: write service code + unit tests,
 
-## Acceptance Criteria Authoring
-Write precise acceptance criteria for each user story using the Given/When/Then format.
+## Production Rollout Gatekeeper
+Ensure all monitoring and alerting prerequisites are met before authorizing production rollout.
 
-## Architecture Decision Documentation
-Follow the ADR template to document each architecture decision, ensuring all required sections are completed and rationale is clear.
+## Error Handling and Retry Specification
+Step-by-step procedure for documenting robust error handling and retry logic for API integrations.
 
-## API Specification
-Follow OpenAPI 3.1 standard to define all required aspects of the service API.
+## Resilience Pattern Implementation
+Step-by-step procedure for integrating, configuring, and validating retry and circuit-breaker logic in API client wrappers.
 
-## API Design Review
-Systematically review API specs to ensure they meet project and industry standards.
+## API Usage Documentation Authoring
+Draft, review, and commit API usage documentation and examples alongside integration code.
 
-## Test Planning
-Step-by-step procedure for authoring a test plan with traceability and coverage targets.
+## Typed Client Wrapper Implementation
+Step-by-step procedure for implementing a typed client wrapper, mapping payloads, validating inputs, and ensuring maintainability.
 
-## API Contract Check
-Step-by-step procedure to ensure backend code matches the agreed API contract.
+## Monitoring Alert Configuration
+Step-by-step playbook for setting up, validating, and documenting production monitoring and alerting for new integrations.
 
-## Frontend Development
-Step-by-step procedure for building, integrating, and committing a React frontend application.
+## End-to-End Integration Testing
+Step-by-step procedure for comprehensive E2E integration testing, including tagging and traceability.
 
-## Test Result Tracking
-Procedure for recording test results and managing defect traceability.
+## API Contract Review
+Step-by-step methodology for reviewing API contracts and documenting integration requirements.
 
-## Defect Triage
-Methodology for evaluating test failures and managing defect assignment.
+## Mock Server Setup
+Step-by-step procedure for setting up a mock server covering all endpoints and response types in the API spec, ensuring local accessibility and contract fidelity.
 
-## User Acceptance Testing
-Follow a structured UAT process to validate system readiness and stakeholder acceptance.
+## Secrets Management Setup
+Step-by-step playbook for securely managing API keys and credentials, including rotation policy and codebase validation.
 
-## Staging Deployment
-Step-by-step method for deploying the application to a staging environment.
 
-## Smoke Testing
-Run core functionality tests to quickly validate deployment health.
 
-## Production Monitoring and Alerting
-Step-by-step playbook for post-deployment monitoring and alerting in production.
+## Guidelines
+
+Project-wide rules. Apply to all work in this repository.
+
+### Secrets Via Secretsport
+
+# Secrets Via Secretsport
+
+Team norm / standard (`secrets-via-secretsport`) injected as context to the relevant roles.
+
+## Project Context Adaptations
+
+### Microsoft Dynamics 365 Integration Considerations
+
+- When integrating third-party APIs within the Microsoft Dynamics 365 environment, ensure all API keys and credentials are injected via the `secrets-via-secretsport` standard, avoiding any hardcoded secrets in code or configuration files.
+- Use platform-approved secrets vaults or environment variables to manage sensitive information for the Demo project.
+
+### Greenfield Project Compliance
+
+- As this is a greenfield project, establish and document a secrets rotation policy from the outset to comply with organizational and industry standards.
+- Ensure secrets management processes are included in end-to-end testing and production enablement steps, with monitoring alerts configured for any unauthorized access attempts or secrets mismanagement.
+
+### Workflow Alignment
+
+- This approach supports Step 7 ("Implement Secrets Management for API Keys") of the structured API integration workflow, ensuring robust, compliant handling of secrets as part of the Demo environment setup.
+
+### Security Baseline
+
+# Security Baseline
+
+Team norm / standard (`security-baseline`) injected as context to the relevant roles.
+
+## Project Context Adaptations
+
+### Error Handling and Retry Security Guidelines
+
+- When integrating third-party APIs within Microsoft Dynamics 365 projects, ensure all error handling and retry logic adheres to security best practices:
+  - Do not log sensitive information from API error responses (e.g., API keys, tokens, or PII).
+  - Implement exponential backoff for retries to prevent accidental denial-of-service against the third-party API.
+  - Use secure storage for secrets and credentials involved in error handling (e.g., do not embed secrets in code or logs).
+  - Ensure that error messages exposed to end users do not leak internal implementation details or stack traces.
+
+### Documentation and Technical Specification
+
+- Explicitly document all error handling and retry rules in the technical specification as part of the integration workflow.
+- Include failure mode analysis to support operational resilience, referencing the security baseline for guidance on secure error reporting and recovery strategies.
+
+### Testing Coverage
+
+# Testing Coverage
+
+Team norm / standard (`testing-coverage`) injected as context to the relevant roles.
+
+## Project Context Adaptations
+
+### Testing Coverage Adaptations for Typed Client Wrapper
+
+- Ensure comprehensive test coverage for the typed client wrapper, with a focus on:
+  - Verifying that all third-party API request and response payloads are correctly mapped to Demo’s canonical types.
+  - Testing input validation logic to confirm that invalid or malformed data is properly handled.
+  - Isolating integration logic in tests to maintain clear separation from other application components.
+- Include both unit and integration tests:
+  - Unit tests should cover all methods in the client wrapper, including edge cases and error conditions.
+  - Integration tests should simulate interactions with the mock server to validate end-to-end request/response flows.
+- Track and report coverage metrics for the client wrapper to ensure maintainability and facilitate future enhancements.
 
 
 

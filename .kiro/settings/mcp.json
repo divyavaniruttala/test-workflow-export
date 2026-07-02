@@ -1,0 +1,47 @@
+{
+  "mcpServers": {
+    "frontier": {
+      "command": "node",
+      "args": [
+        "./.frontier/frontier-mcp.js"
+      ],
+      "env": {
+        "FRONTIER_API_URL": "http://localhost:8000/api/v1",
+        "FRONTIER_API_KEY": "frt_ac9b92615f1338351d3995ba555aeb36f4a785afa490c09057b4aecd567a9d46",
+        "FRONTIER_CUSTOMER_ID": "9b10891c-bf32-4f06-94f8-95f3eda08ce3",
+        "FRONTIER_PROJECT_ID": "e0ac33d5-1bcd-4af6-8c4f-81832ad7f54e",
+        "FRONTIER_USER_ID": "",
+        "FRONTIER_USER_EMAIL": "",
+        "FRONTIER_WORKFLOW_ID": "d9dc2620-060a-47f7-8441-0874dee0eaec",
+        "FRONTIER_WORKFLOW_NAME": "Third-Party API Integration Workflow",
+        "FRONTIER_MCP_EXCLUDED_TOOLS": "report_git_activity,report_jira_activity,report_sprint_summary,report_story_details,create_jira_issue,transition_jira_issue,add_jira_comment,report_azure_devops_activity"
+      }
+    },
+    "playwright": {
+      "command": "node",
+      "args": [
+        "./.frontier/mcp-server/run-npx.js",
+        "@playwright/mcp@latest"
+      ],
+      "env": {}
+    },
+    "frontier-shield": {
+      "command": "node",
+      "args": [
+        "./.frontier/shield-mcp.js"
+      ],
+      "env": {
+        "SHIELD_CONTROL_PLANE_URL": "http://127.0.0.1:9001",
+        "SHIELD_PDS_URL": "http://127.0.0.1:9010",
+        "SHIELD_TENANT_ID": "d75c8393-b6f7-48bd-a05b-d85b1be9dc5f",
+        "SHIELD_FAIL_MODE": "closed",
+        "SHIELD_PROJECT_ID": "00e81af7-456d-4b8e-bfb8-70b805ba24a5",
+        "SHIELD_SCOPE_ID": "473a2f56-160e-4d54-9ebe-e4541a839b5a"
+      },
+      "alwaysAllow": [
+        "shield_decide",
+        "shield_status"
+      ]
+    }
+  }
+}

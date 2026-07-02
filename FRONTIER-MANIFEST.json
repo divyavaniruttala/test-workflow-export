@@ -2,27 +2,27 @@
   "schema_version": 1,
   "export_version": "1",
   "kit_version": "1.0.0",
-  "generated_at": "2026-07-01T06:52:42.682355+00:00",
+  "generated_at": "2026-07-02T14:52:29.753840+00:00",
   "project_id": "e0ac33d5-1bcd-4af6-8c4f-81832ad7f54e",
   "project_name": "Demo",
   "customer_id": "9b10891c-bf32-4f06-94f8-95f3eda08ce3",
   "customer_name": "9b10891c-bf32-4f06-94f8-95f3eda08ce3",
   "overall_status": "passed",
   "target_ides": [
-    "claude-code"
+    "kiro"
   ],
   "shield_enabled": true,
   "ide_results": {
-    "claude-code": {
+    "kiro": {
       "status": "passed",
-      "score": 85,
-      "file_count": 2,
+      "score": 95,
+      "file_count": 47,
       "errors": []
     }
   },
   "assets": [
     {
-      "slug": "staging_deployment_orchestrator",
+      "slug": "bmad-agent-architect",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",
@@ -30,31 +30,7 @@
       "source_ref": ""
     },
     {
-      "slug": "bmad-agent-dev",
-      "type": "agent",
-      "version": "1.0.0",
-      "tier": "project",
-      "lineage": "platform\u2192customer\u2192project",
-      "source_ref": ""
-    },
-    {
-      "slug": "conduct_user_acceptance_testing_agent",
-      "type": "agent",
-      "version": "1.0.0",
-      "tier": "project",
-      "lineage": "platform\u2192customer\u2192project",
-      "source_ref": ""
-    },
-    {
-      "slug": "plan_testing_strategy_agent",
-      "type": "agent",
-      "version": "1.0.0",
-      "tier": "project",
-      "lineage": "platform\u2192customer\u2192project",
-      "source_ref": ""
-    },
-    {
-      "slug": "bmad-agent-analyst",
+      "slug": "implement_coding_conventions_agent",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",
@@ -70,7 +46,7 @@
       "source_ref": ""
     },
     {
-      "slug": "conduct_unit_testing_agent",
+      "slug": "bmad-agent-dev",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",
@@ -78,7 +54,7 @@
       "source_ref": ""
     },
     {
-      "slug": "bmad-agent-architect",
+      "slug": "mock_server_orchestrator",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",
@@ -86,7 +62,7 @@
       "source_ref": ""
     },
     {
-      "slug": "requirements_gathering_skill",
+      "slug": "backend-developer",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",
@@ -94,7 +70,7 @@
       "source_ref": ""
     },
     {
-      "slug": "user_persona_definition_skill",
+      "slug": "production_rollout_gatekeeper_agent",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",
@@ -102,7 +78,7 @@
       "source_ref": ""
     },
     {
-      "slug": "stakeholder_interview_facilitation_skill",
+      "slug": "error_handling_and_retry_specification_skill",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",
@@ -110,7 +86,7 @@
       "source_ref": ""
     },
     {
-      "slug": "system_design_specification_skill",
+      "slug": "resilience_pattern_implementation_skill",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",
@@ -118,7 +94,7 @@
       "source_ref": ""
     },
     {
-      "slug": "user_story_authoring_skill",
+      "slug": "api_usage_documentation_skill",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",
@@ -126,7 +102,7 @@
       "source_ref": ""
     },
     {
-      "slug": "acceptance_criteria_authoring_skill",
+      "slug": "typed_client_wrapper_skill",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",
@@ -134,7 +110,7 @@
       "source_ref": ""
     },
     {
-      "slug": "architecture_decision_documentation_skill",
+      "slug": "monitoring_alert_configuration_skill",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",
@@ -142,7 +118,7 @@
       "source_ref": ""
     },
     {
-      "slug": "api_specification_skill",
+      "slug": "end_to_end_integration_testing_skill",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",
@@ -150,7 +126,7 @@
       "source_ref": ""
     },
     {
-      "slug": "api_design_review_skill",
+      "slug": "api_contract_review_skill",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",
@@ -158,7 +134,7 @@
       "source_ref": ""
     },
     {
-      "slug": "test_planning_skill",
+      "slug": "mock_server_setup_skill",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",
@@ -166,63 +142,7 @@
       "source_ref": ""
     },
     {
-      "slug": "api_contract_check_skill",
-      "type": "agent",
-      "version": "1.0.0",
-      "tier": "project",
-      "lineage": "platform\u2192customer\u2192project",
-      "source_ref": ""
-    },
-    {
-      "slug": "frontend_development_skill",
-      "type": "agent",
-      "version": "1.0.0",
-      "tier": "project",
-      "lineage": "platform\u2192customer\u2192project",
-      "source_ref": ""
-    },
-    {
-      "slug": "test_result_tracking_skill",
-      "type": "agent",
-      "version": "1.0.0",
-      "tier": "project",
-      "lineage": "platform\u2192customer\u2192project",
-      "source_ref": ""
-    },
-    {
-      "slug": "defect_triage_skill",
-      "type": "agent",
-      "version": "1.0.0",
-      "tier": "project",
-      "lineage": "platform\u2192customer\u2192project",
-      "source_ref": ""
-    },
-    {
-      "slug": "user_acceptance_testing_skill",
-      "type": "agent",
-      "version": "1.0.0",
-      "tier": "project",
-      "lineage": "platform\u2192customer\u2192project",
-      "source_ref": ""
-    },
-    {
-      "slug": "staging_deployment_skill",
-      "type": "agent",
-      "version": "1.0.0",
-      "tier": "project",
-      "lineage": "platform\u2192customer\u2192project",
-      "source_ref": ""
-    },
-    {
-      "slug": "smoke_testing_skill",
-      "type": "agent",
-      "version": "1.0.0",
-      "tier": "project",
-      "lineage": "platform\u2192customer\u2192project",
-      "source_ref": ""
-    },
-    {
-      "slug": "production_monitoring_and_alerting_skill",
+      "slug": "secrets_management_skill",
       "type": "agent",
       "version": "1.0.0",
       "tier": "project",

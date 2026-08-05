@@ -1,128 +1,71 @@
-# Third-Party API Integration Workflow
+# Online Food Ordering App End-to-End SDLC Workflow
 
-A structured 9-step workflow for integrating a third-party API into the Demo project, covering contract review, mock server setup, typed client wrapper implementation, robust error handling, retry and circuit-breaker logic, end-to-end testing, secrets management, API usage documentation, and production enablement gated by monitoring alerts.
+A structured workflow to design, implement, and validate a secure, user-friendly online food ordering app with menu management, order tracking, responsive UI, and compliance with privacy regulations.
 
-## BMad Architect Agent (Winston)
-System architect and technical design leader. Use when the user asks to talk to Winston or requests the architect.
+## UX/UI Design Orchestrator
+Use when the user asks to coordinate design tasks, validate artifacts, and ensure compliance with usability and responsiveness standards. Triggers on requests for wireframe creation, user flow...
 
-## Implement Coding Conventions Agent
-Handles the 'Implement Coding Conventions' step of the workflow
+## Payment & Checkout Integration Orchestrator
+Use when the user asks to integrate or orchestrate shopping cart, payment gateway, and checkout flows in an online food ordering app. Triggers on: "shopping cart integration", "checkout process",...
 
-## Conduct Integration Testing Agent
-Handles the 'Conduct Integration Testing' step of the workflow
+## Registration & Login Orchestrator Agent
+Use when the user asks to drive the end-to-end process for secure, compliant registration and login implementation. Triggers on registration/login flow design, security enforcement, and Azure...
 
-## BMad Developer Agent (Amelia)
-Senior software engineer for story execution and code implementation. Use when the user asks to talk to Amelia or requests the developer agent.
+## Requirements Analyst
+Use when the user asks to lead requirements elicitation, documentation, and review process, ensuring traceability and completeness. Triggers on: requirements gathering, documentation, stakeholder...
 
-## Mock Server Orchestrator
-Oversee the mock server setup process, ensure all endpoints are covered, responses match the spec, and document the setup for developer use.
+## API Contract Review Orchestrator
+Use when the user asks to oversee the review process, ensuring all requirements and compliance criteria are met before approval. Triggers on: API contract review, data model validation, compliance...
 
-## Backend Developer
-Implement assigned backend stories to the team's standards: write service code + unit tests,
+## Secure Release Validation Orchestrator
+Use when the user asks to coordinate all quality, security, and compliance checks before release. Triggers on release validation, code review enforcement, and compliance verification. Handles...
 
-## Production Rollout Gatekeeper
-Ensure all monitoring and alerting prerequisites are met before authorizing production rollout.
+## Requirements Gathering
+Use when the user asks to gather and document detailed requirements for an online food ordering app, including user interface, secure registration, menu management, shopping cart, payment, order...
 
-## Error Handling and Retry Specification
-Step-by-step procedure for documenting robust error handling and retry logic for API integrations.
+## Data Modeling
+Use when the user asks to design and document data models, ensuring privacy and security compliance. Triggers on: "define entity schemas," "specify field types and validation," "map relationships...
 
-## Resilience Pattern Implementation
-Step-by-step procedure for integrating, configuring, and validating retry and circuit-breaker logic in API client wrappers.
+## Responsiveness Testing
+Use when the user asks to verify the app's UI is responsive and accessible on all target platforms. Triggers on: responsiveness testing, cross-device UI validation, accessibility checks. Handles...
 
-## API Usage Documentation Authoring
-Draft, review, and commit API usage documentation and examples alongside integration code.
+## Stakeholder Interview Facilitation
+Use when the user asks to facilitate interviews to gather detailed requirements and clarify stakeholder needs. Triggers on: "stakeholder interview", "requirements gathering", "clarify user/business...
 
-## Typed Client Wrapper Implementation
-Step-by-step procedure for implementing a typed client wrapper, mapping payloads, validating inputs, and ensuring maintainability.
+## API Specification Authoring
+Use when the user asks to author REST API contracts for an online food ordering app. Triggers on: API contract drafting, endpoint schema definition, authentication and security documentation....
 
-## Monitoring Alert Configuration
-Step-by-step playbook for setting up, validating, and documenting production monitoring and alerting for new integrations.
+## Authentication Security Review
+Use when the user asks to review authentication logic for security and privacy compliance. Triggers on: authentication code review, privacy checklist, security vulnerability assessment. Handles...
 
-## End-to-End Integration Testing
-Step-by-step procedure for comprehensive E2E integration testing, including tagging and traceability.
+## Payment Gateway Integration
+Use when the user asks to integrate payment gateway(s) into the application. Triggers on: payment gateway integration, checkout payment, secure transaction handling. Handles step-by-step...
 
-## API Contract Review
-Step-by-step methodology for reviewing API contracts and documenting integration requirements.
+## Wireframe Design
+Use when the user asks to draft wireframes for each user journey, review for usability, and iterate as needed. Triggers on: wireframe drafting, user flow design, usability review. Handles creation...
 
-## Mock Server Setup
-Step-by-step procedure for setting up a mock server covering all endpoints and response types in the API spec, ensuring local accessibility and contract fidelity.
+## Secure Checkout Implementation
+Use when the user asks to implement a secure, PCI-compliant checkout process for an online food ordering app. Triggers on: shopping cart integration, payment gateway setup, secure checkout. Handles...
 
-## Secrets Management Setup
-Step-by-step playbook for securely managing API keys and credentials, including rotation policy and codebase validation.
-
+## Acceptance Criteria Authoring
 
 
-## Guidelines
+## Compliance Validation
+Step-by-step compliance validation for new features in production.
 
-Project-wide rules. Apply to all work in this repository.
+## User Flow Mapping
+Use when the user asks to visualize user flows for each journey, ensuring logical navigation and clear decision points. Triggers on: mapping user flows, designing navigation steps, highlighting...
 
-### Secrets Via Secretsport
-
-# Secrets Via Secretsport
-
-Team norm / standard (`secrets-via-secretsport`) injected as context to the relevant roles.
-
-## Project Context Adaptations
-
-### Microsoft Dynamics 365 Integration Considerations
-
-- When integrating third-party APIs within the Microsoft Dynamics 365 environment, ensure all API keys and credentials are injected via the `secrets-via-secretsport` standard, avoiding any hardcoded secrets in code or configuration files.
-- Use platform-approved secrets vaults or environment variables to manage sensitive information for the Demo project.
-
-### Greenfield Project Compliance
-
-- As this is a greenfield project, establish and document a secrets rotation policy from the outset to comply with organizational and industry standards.
-- Ensure secrets management processes are included in end-to-end testing and production enablement steps, with monitoring alerts configured for any unauthorized access attempts or secrets mismanagement.
-
-### Workflow Alignment
-
-- This approach supports Step 7 ("Implement Secrets Management for API Keys") of the structured API integration workflow, ensuring robust, compliant handling of secrets as part of the Demo environment setup.
-
-### Security Baseline
-
-# Security Baseline
-
-Team norm / standard (`security-baseline`) injected as context to the relevant roles.
-
-## Project Context Adaptations
-
-### Error Handling and Retry Security Guidelines
-
-- When integrating third-party APIs within Microsoft Dynamics 365 projects, ensure all error handling and retry logic adheres to security best practices:
-  - Do not log sensitive information from API error responses (e.g., API keys, tokens, or PII).
-  - Implement exponential backoff for retries to prevent accidental denial-of-service against the third-party API.
-  - Use secure storage for secrets and credentials involved in error handling (e.g., do not embed secrets in code or logs).
-  - Ensure that error messages exposed to end users do not leak internal implementation details or stack traces.
-
-### Documentation and Technical Specification
-
-- Explicitly document all error handling and retry rules in the technical specification as part of the integration workflow.
-- Include failure mode analysis to support operational resilience, referencing the security baseline for guidance on secure error reporting and recovery strategies.
-
-### Testing Coverage
-
-# Testing Coverage
-
-Team norm / standard (`testing-coverage`) injected as context to the relevant roles.
-
-## Project Context Adaptations
-
-### Testing Coverage Adaptations for Typed Client Wrapper
-
-- Ensure comprehensive test coverage for the typed client wrapper, with a focus on:
-  - Verifying that all third-party API request and response payloads are correctly mapped to Demo’s canonical types.
-  - Testing input validation logic to confirm that invalid or malformed data is properly handled.
-  - Isolating integration logic in tests to maintain clear separation from other application components.
-- Include both unit and integration tests:
-  - Unit tests should cover all methods in the client wrapper, including edge cases and error conditions.
-  - Integration tests should simulate interactions with the mock server to validate end-to-end request/response flows.
-- Track and report coverage metrics for the client wrapper to ensure maintainability and facilitate future enhancements.
+## Transaction Error Handling
+Use when the user asks to handle payment transaction errors, provide clear user feedback, or ensure auditability in an online food ordering app. Triggers on: payment failure, checkout error,...
 
 
 
 ## Where to write generated artefacts (output layout)
 
-All spec/doc artefacts MUST be written to these paths (replace `{feature}` with a kebab-case slug of the feature):
+This project's spec-generation skill/rule/steering file (Frontier Spec Generation, always loaded for this IDE) defines the authoritative Output Folder Structure for all spec/doc artefacts — including any nested folders and multiple files per section it shows. Before creating or editing any requirements, user story, design, task, test plan, architecture, ADR, or operations file, consult and follow that skill's Output Folder Structure exactly as shown there. This governs even when an individual workflow step's own instructions name a single different file for the artefact — the skill's Output Folder Structure always wins. If you need to produce a file whose type isn't listed in that Output Folder Structure, use your own best judgement for where to place it based on the project's existing conventions.
+
+Rough orientation only (replace `{feature}` with a kebab-case slug of the feature) — the invoked skill's Output Folder Structure is authoritative for the full breakdown, including any richer nesting it shows:
 
 - **requirements** → `specs/{feature}/requirements.md`
 - **user_stories** → `specs/{feature}/user-stories.md`

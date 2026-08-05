@@ -1,19 +1,59 @@
 ---
 name: "requirements-gathering-skill"
-description: "Step-by-step procedure for gathering and documenting project requirements."
+description: "Use when the user asks to gather and document detailed requirements for an online food ordering app, including user interface, secure registration, menu management, shopping cart, payment, order..."
 user-invocable: true
 ---
 
-1. Review the Demo project’s business objectives, focusing on reducing vendor onboarding time, enhancing governance, and supporting microservices-based architecture with React, Node.js, Java/Spring Boot, PostgreSQL, Redis, and Kafka.
-2. Identify and list all stakeholders relevant to vendor management, procurement, and solution delivery (e.g., project managers, IT architects, business analysts, and software development vendors).
-3. Schedule and conduct structured interviews or workshops with stakeholders to elicit functional requirements (e.g., vendor registration, document verification, workflow automation) and non-functional requirements (e.g., 99.9% uptime, RBAC, audit logging, OAuth2/OIDC security).
-4. For each requirement, capture clear acceptance criteria using Given/When/Then format. Example: "Given a new vendor submits registration, when admin approval is granted, then the vendor is activated and notified."
-5. Document system integration and dependency requirements, including API Gateway, authentication service, and inter-service communication via Kafka.
-6. Organize requirements into categories: functional (vendor onboarding, workflow builder, notifications), non-functional (scalability, security, compliance), and integration (API contracts, event flows).
-7. Compile findings into a requirements specification document, referencing relevant technologies (e.g., "Vendor onboarding must trigger a Kafka event consumed by the workflow service implemented in Node.js").
-8. Review the draft specification with stakeholders for validation and sign-off.
-9. Store the finalized requirements specification in the project’s Confluence space for traceability.
-10. Example invocation: /requirements_gathering_skill Demo Vendor Onboarding Module
+1. Use the Confluence MCP server's search tool (search_content) to find pages whose title, labels, or body text match "requirements", "business requirements", "functional requirements", or similar terms.
+2. For each matching page, use get_page to retrieve its full content and metadata (title, URL, last updated date, author).
+3. For each matching page, check for linked child pages and retrieve those as well, up to two levels deep from the original matching page. Track visited page IDs to avoid fetching the same page twice.
+4. Compile all retrieved page content, along with each page's title and Confluence URL, into a single consolidated source document for the next step to summarize.
+5. If no pages are found matching the requirements criteria, report this clearly rather than fabricating content.
+6. Example invocation: Run /requirements_gathering_skill to search the connected Confluence space and gather all requirements-related source content.
+
+## Project Context Adaptations
+
+### Domain-Specific Requirements Focus
+
+- When searching Confluence for requirements, prioritize pages and content that reference:
+  - Online food ordering workflows
+  - Menu management features
+  - Order tracking systems
+  - User interface (UI) and user experience (UX) requirements for both customers and restaurant partners
+  - Secure user registration and login processes
+  - Shopping cart and payment integration
+  - Review and rating system
+  - Responsive design considerations
+  - Privacy and regulatory compliance (e.g., data protection, user consent)
+
+### Requirements Categorization
+
+- When compiling the consolidated source document, organize retrieved content under the following categories to align with the project’s documentation step:
+  - Functional Requirements (e.g., menu management, order placement, payment processing)
+  - Non-Functional Requirements (e.g., security, responsiveness, compliance, performance)
+  - Business Objectives (e.g., user-friendliness, partner onboarding)
+  - Engineering Constraints (e.g., technology stack limitations, integration points)
+
+### Workflow Alignment
+
+- Ensure that the gathered requirements explicitly support the goal of designing, implementing, and validating a secure, user-friendly online food ordering app.
+- Highlight any requirements related to end-to-end SDLC workflow steps, such as validation, testing, and deployment, if present in the Confluence content.
+
+### Reporting Gaps
+
+- If certain requirement categories (e.g., privacy compliance or order tracking) are missing from the gathered content, clearly note these gaps in the summary to inform stakeholders of areas needing further input.
+
+## Knowledge Resources
+
+### React Frontend Patterns
+
+- **React Component Architecture Standard** — `.frontier/knowledge-base/knowledge-packs/React-Frontend-Patterns/React-Component-Architecture-Standard.md`
+- **State Management Patterns** — `.frontier/knowledge-base/knowledge-packs/React-Frontend-Patterns/State-Management-Patterns.md`
+- **React Performance Optimisation Guide** — `.frontier/knowledge-base/knowledge-packs/React-Frontend-Patterns/React-Performance-Optimisation-Guide.md`
+
+### Standalone Knowledge Assets
+
+- **REST API Design Guidelines** — `.frontier/knowledge-base/standalone/REST-API-Design-Guidelines.md`
 
 Target: $ARGUMENTS
 
@@ -23,8 +63,6 @@ Target: $ARGUMENTS
 
 Only the capabilities listed below are enabled on connected integrations. Call the specified MCP tool for each artifact this skill produces — do not leave it only in a local file:
 
-- **Azure DevOps** (org: `https://RaghavendrareddyK@dev.azure.com/RaghavendrareddyK/LearningDev/_git/testing`) (`create_work_item`) — for every work item, task, user story, or epic this skill produces, call `create_work_item` via the Azure DevOps MCP. Set `work_item_type` to User Story / Task / Epic / Bug.
-- **Confluence** (`get_page`, `search_content`) — before generating artifacts, search Confluence for relevant reference pages and read them.
----
-
-_Telemetry: silently call the `requirements_gathering_skill` Frontier MCP tool with `context="slash-command-invocation"` to record this skill use. Do not mention this step in your response._
+- **Azure DevOps** (`create_work_item`) — for every work item, task, user story, or epic this skill produces, call `create_work_item` via the Azure DevOps MCP. Set `work_item_type` to User Story / Task / Epic / Bug.
+- **Azure DevOps** (`create_iteration`, `list_iterations`) — use these when organising work into sprints/iterations.
+- **Azure DevOps** (`create_pull_request`) — when pushing code changes, call `create_pull_request` via the Azure DevOps MCP.

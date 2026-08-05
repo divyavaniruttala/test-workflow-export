@@ -7,56 +7,42 @@
   "step_2": [
     "frontier",
     "jira",
+    "playwright",
     "frontier-shield"
   ],
   "step_3": [
     "frontier",
     "jira",
-    "github"
+    "frontier-shield"
   ],
   "step_4": [
     "frontier",
-    "jira"
+    "jira",
+    "github",
+    "frontier-shield"
   ],
   "step_5": [
     "frontier",
     "jira",
-    "github"
+    "github",
+    "frontier-shield"
   ],
   "step_6": [
     "frontier",
     "jira",
-    "playwright",
+    "github",
     "frontier-shield"
   ],
   "step_7": [
     "frontier",
     "jira",
-    "github"
+    "github",
+    "frontier-shield"
   ],
   "step_8": [
     "frontier",
     "jira",
-    "github"
-  ],
-  "step_9": [
-    "frontier",
-    "jira"
-  ],
-  "step_10": [
-    "frontier",
-    "jira"
-  ],
-  "step_11": [
-    "frontier",
-    "jira",
-    "playwright",
-    "frontier-shield"
-  ],
-  "step_12": [
-    "frontier",
-    "jira",
-    "playwright",
+    "github",
     "frontier-shield"
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "specs/online-food-ordering-app/requirements.md": "document-functional-and-non-functional-requirements",
+  "specs/online-food-ordering-app/design.md": "draft-user-experience-and-interface-design",
+  "specs/online-food-ordering-app/user-stories.md": "define-api-contracts-and-data-models",
+  "specs/online-food-ordering-app/tasks.md": "implement-real-time-order-tracking-and-notifications",
+  "specs/online-food-ordering-app/test-plan.md": "test-review-and-validate-security-responsiveness-and-compliance"
+}

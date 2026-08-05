@@ -34,9 +34,3 @@ Use the **Azure DevOps MCP** tool `create_work_item`:
 - For each user story, call `create_work_item` with type=`User Story`, parent=Epic ID
 - For each task, call `create_work_item` with type=`Task`, parent=Story ID
 
-### GitHub Issues (repo `divyavaniruttala/test-workflow-export`)
-
-Use the **GitHub MCP** tool `create_issue`:
-- Create one issue per user story with a clear title and description
-- Apply labels: `epic`, `user-story`, `task` as appropriate
-

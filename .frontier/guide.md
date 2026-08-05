@@ -1,229 +1,172 @@
-# Third-Party API Integration Workflow — Kiro Guide
-A structured 9-step workflow for integrating a third-party API into the Demo project, covering contract review, mock server setup, typed client wrapper implementation, error handling, resilience patterns, testing, secrets management, documentation, and production enablement.
+# Online Food Ordering App End-to-End SDLC Workflow — Claude Code Guide
+A structured workflow to design, implement, and validate a secure, user-friendly online food ordering app with menu management, order tracking, responsive UI, and compliance with privacy regulations.
 
 ## Setup
-1. Open a terminal in this project directory.
-2. Run `kiro` to start the Kiro CLI.
-   - Alternatively, open the Kiro IDE on this folder.
+1. Open Claude Code in this project by running `claude` in your repo terminal, or launch the Claude Code IDE extension.
 
 ## Available commands
 
-| Type   | Slug                                | Invocation Form                                    |
-|--------|-------------------------------------|----------------------------------------------------|
-| Agent  | bmad-agent-architect                | `kiro agent bmad-agent-architect`                  |
-| Agent  | implement_coding_conventions_agent  | `kiro agent implement_coding_conventions_agent`    |
-| Agent  | conduct_integration_testing_agent   | `kiro agent conduct_integration_testing_agent`     |
-| Agent  | bmad-agent-dev                      | `kiro agent bmad-agent-dev`                        |
-| Agent  | mock_server_orchestrator            | `kiro agent mock_server_orchestrator`              |
-| Agent  | backend-developer                   | `kiro agent backend-developer`                     |
-| Agent  | production_rollout_gatekeeper_agent | `kiro agent production_rollout_gatekeeper_agent`   |
-| Skill  | error_handling_and_retry_specification_skill | Loaded via agent resources                |
-| Skill  | resilience_pattern_implementation_skill      | Loaded via agent resources                |
-| Skill  | api_usage_documentation_skill               | Loaded via agent resources                |
-| Skill  | typed_client_wrapper_skill                  | Loaded via agent resources                |
-| Skill  | monitoring_alert_configuration_skill        | Loaded via agent resources                |
-| Skill  | end_to_end_integration_testing_skill        | Loaded via agent resources                |
-| Skill  | api_contract_review_skill                  | Loaded via agent resources                |
-| Skill  | mock_server_setup_skill                    | Loaded via agent resources                |
-| Skill  | secrets_management_skill                   | Loaded via agent resources                |
-| Command| review-api-contract-and-authentication-model| `/review-api-contract-and-authentication-model`    |
-| Command| step-10                                   | `/step-10`                                       |
-| Command| set-up-mock-server-for-local-development   | `/set-up-mock-server-for-local-development`        |
-| Command| implement-typed-client-wrapper             | `/implement-typed-client-wrapper`                 |
-| Command| document-error-handling-and-retry-rules    | `/document-error-handling-and-retry-rules`        |
-| Command| implement-retry-and-circuit-breaker-logic  | `/implement-retry-and-circuit-breaker-logic`      |
-| Command| run-end-to-end-integration-tests-against-sandbox | `/run-end-to-end-integration-tests-against-sandbox` |
-| Command| implement-secrets-management-for-api-keys  | `/implement-secrets-management-for-api-keys`      |
-| Command| commit-api-usage-documentation-and-examples| `/commit-api-usage-documentation-and-examples`    |
-| Command| enable-production-rollout-with-monitoring-alerts | `/enable-production-rollout-with-monitoring-alerts` |
+| Type   | Name                                         | Invocation form                    |
+|--------|----------------------------------------------|------------------------------------|
+| Agent  | requirements-analyst                         | @requirements-analyst              |
+| Agent  | ux-ui-design-orchestrator                    | @ux-ui-design-orchestrator         |
+| Agent  | api-contract-review-orchestrator             | @api-contract-review-orchestrator  |
+| Agent  | registration-login-orchestrator-agent        | @registration-login-orchestrator-agent |
+| Agent  | payment-checkout-integration-orchestrator    | @payment-checkout-integration-orchestrator |
+| Agent  | secure-release-validation-orchestrator       | @secure-release-validation-orchestrator |
+| Skill  | requirements-gathering-skill                 | /requirements-gathering-skill      |
+| Skill  | stakeholder-interview-facilitation-skill     | /stakeholder-interview-facilitation-skill |
+| Skill  | acceptance-criteria-authoring-skill          | /acceptance-criteria-authoring-skill |
+| Skill  | wireframe-design-skill                       | /wireframe-design-skill            |
+| Skill  | user-flow-mapping-skill                      | /user-flow-mapping-skill           |
+| Skill  | api-specification-authoring-skill            | /api-specification-authoring-skill |
+| Skill  | data-modeling-skill                          | /data-modeling-skill               |
+| Skill  | authentication-security-review-skill         | /authentication-security-review-skill |
+| Skill  | payment-gateway-integration-skill            | /payment-gateway-integration-skill |
+| Skill  | secure-checkout-implementation-skill         | /secure-checkout-implementation-skill |
+| Skill  | transaction-error-handling-skill             | /transaction-error-handling-skill  |
+| Skill  | compliance-validation-skill                  | /compliance-validation-skill       |
+| Skill  | responsiveness-testing-skill                 | /responsiveness-testing-skill      |
 
 ## Workflow playbook
 
-### Step 1: Review API Contract and Authentication Model
-This step analyzes the third-party API contract and authentication model, capturing endpoints, schemas, and security mechanisms in a written integration specification. It ensures alignment with Demo’s authentication and RBAC requirements, and documents integration boundaries and compliance.
+### Step 1: Document Functional and Non-Functional Requirements
+This step gathers and documents all detailed requirements for the app, covering UI needs, secure registration/login, menu management, shopping cart, payment integration, order tracking, reviews, responsiveness, and compliance.
 
 **Execute**
-1. Run `kiro agent bmad-agent-architect` to select the BMad Architect Agent.
-2. Enter the `/review-api-contract-and-authentication-model` command in the Kiro chat.
-3. Copy-paste the prompt below into the chat.
+1. In Claude Code chat, type `/document-functional-and-non-functional-requirements`.
+2. Invoke the requirements analyst agent by typing `@requirements-analyst`.
+3. Optionally, use the available skills:
+   - `/requirements-gathering-skill`
+   - `/stakeholder-interview-facilitation-skill`
+   - `/acceptance-criteria-authoring-skill`
 
 ```text
-Agent: bmad-agent-architect
-Skill: api_contract_review_skill
-
-Please analyze the third-party API contract and authentication model, capturing all endpoints, request/response schemas, and security mechanisms in a written integration specification. Ensure alignment with Demo’s authentication and RBAC requirements, and document integration boundaries and compliance considerations.
+@requirements-analyst Please gather and document detailed requirements for the online food ordering app, including user interface needs, secure registration and login for both customers and restaurant partners, menu management, shopping cart, payment integration, order tracking, review system, responsiveness, and regulatory compliance. Capture all business objectives and engineering constraints as outlined in the project context. Use /requirements-gathering-skill, /stakeholder-interview-facilitation-skill, and /acceptance-criteria-authoring-skill as needed.
 ```
 
-**Next step:** [### Step 2: step 10](#step-2-step-10)
+**Next step:** [### Step 2: Draft User Experience and Interface Design](#step-2-draft-user-experience-and-interface-design)
 
 ---
 
-### Step 2: step 10
-This step is a placeholder with no description, agents, or skills.
+### Step 2: Draft User Experience and Interface Design
+This step designs wireframes and user flows for the app, ensuring a user-friendly interface for menu browsing, order customization, cart management, and order tracking, with responsive design for mobile and desktop.
 
 **Execute**
-1. Enter the `/step-10` command in the Kiro chat.
-
-**Next step:** [### Step 3: Set Up Mock Server for Local Development](#step-3-set-up-mock-server-for-local-development)
-
----
-
-### Step 3: Set Up Mock Server for Local Development
-This step implements a mock server simulating the third-party API contract, enabling local testing without real credentials. The mock server covers all endpoints and response types defined in the integration spec.
-
-**Execute**
-1. Run `kiro agent mock_server_orchestrator` to select the Mock Server Orchestrator agent.
-2. Enter the `/set-up-mock-server-for-local-development` command in the Kiro chat.
-3. Copy-paste the prompt below into the chat.
+1. In Claude Code chat, type `/draft-user-experience-and-interface-design`.
+2. Invoke the UX/UI Design Orchestrator agent by typing `@ux-ui-design-orchestrator`.
+3. Use the available skills:
+   - `/wireframe-design-skill`
+   - `/user-flow-mapping-skill`
 
 ```text
-Agent: mock_server_orchestrator
-Skill: mock_server_setup_skill
-
-Implement a mock server that simulates the third-party API contract, enabling Demo developers to test integration flows locally without real credentials. The mock server should cover all endpoints and response types defined in the integration spec, supporting rapid iteration and contract validation.
+@ux-ui-design-orchestrator Please design wireframes and user flows for the online food ordering app, ensuring a user-friendly interface for browsing menus, customizing orders, managing carts, and tracking orders. The design must be responsive for both mobile and desktop, and include flows for registration, login, and reviews. Use /wireframe-design-skill and /user-flow-mapping-skill as needed.
 ```
 
-**Next step:** [### Step 4: Implement Typed Client Wrapper](#step-4-implement-typed-client-wrapper)
+**Next step:** [### Step 3: Define API Contracts and Data Models](#step-3-define-api-contracts-and-data-models)
 
 ---
 
-### Step 4: Implement Typed Client Wrapper
-This step develops a typed client wrapper for the third-party API, mapping request and response payloads to Demo’s canonical types. It ensures strong typing, input validation, and clear separation of integration logic.
+### Step 3: Define API Contracts and Data Models
+This step specifies REST API contracts and data models for secure user registration, login, menu management, order processing, payment integration, review system, and notifications, ensuring compliance with privacy and security requirements.
 
 **Execute**
-1. Open two terminals or use Kiro’s multi-terminal feature to run agents in parallel.
-2. In terminal 1: Run `kiro agent backend-developer`.
-3. In terminal 2: Run `kiro agent implement_coding_conventions_agent`.
-4. In each terminal, enter the `/implement-typed-client-wrapper` command.
-5. In each terminal, copy-paste the prompt below into the chat.
+1. In Claude Code chat, type `/define-api-contracts-and-data-models`.
+2. Invoke the API Contract Review Orchestrator agent by typing `@api-contract-review-orchestrator`.
+3. Use the available skills:
+   - `/api-specification-authoring-skill`
+   - `/data-modeling-skill`
 
 ```text
-Agent: backend-developer, implement_coding_conventions_agent
-Skill: typed_client_wrapper_skill
-
-Develop a typed client wrapper for the third-party API, mapping all request and response payloads to Demo’s canonical types. Ensure strong typing, input validation, and clear separation of integration logic, facilitating maintainability and future enhancements.
+@api-contract-review-orchestrator Please specify the REST API contracts and data models for secure user registration, login, menu management, order processing, payment integration, review system, and notifications. Ensure all endpoints and data flows comply with privacy and security requirements. Use /api-specification-authoring-skill and /data-modeling-skill as needed.
 ```
 
-*Note: Run both agents in parallel using Kiro’s multi-terminal feature.*
-
-**Next step:** [### Step 5: Document Error Handling and Retry Rules](#step-5-document-error-handling-and-retry-rules)
+**Next step:** [### Step 4: Implement Secure User Registration and Login](#step-4-implement-secure-user-registration-and-login)
 
 ---
 
-### Step 5: Document Error Handling and Retry Rules
-This step defines explicit error handling strategies for rate limits, timeouts, and error responses from the API, documenting retry logic and failure modes in a technical specification.
+### Step 4: Implement Secure User Registration and Login
+This step develops backend and frontend components for secure registration and login for both customers and restaurant partners, including password hashing, session/token management, and role-based access control, with Azure DevOps integration.
 
 **Execute**
-1. Run `kiro agent bmad-agent-architect` to select the BMad Architect Agent.
-2. Enter the `/document-error-handling-and-retry-rules` command in the Kiro chat.
-3. Copy-paste the prompt below into the chat.
+1. In Claude Code chat, type `/implement-secure-user-registration-and-login`.
+2. Invoke the Registration & Login Orchestrator Agent by typing `@registration-login-orchestrator-agent`.
+3. Use the available skill:
+   - `/authentication-security-review-skill`
 
 ```text
-Agent: bmad-agent-architect
-Skill: error_handling_and_retry_specification_skill
-
-Define explicit error handling strategies for rate limits, timeouts, and error responses from the third-party API, documenting retry logic and failure modes. Capture these rules in a technical specification to guide robust client implementation and operational resilience.
+@registration-login-orchestrator-agent Please develop backend and frontend components for secure registration and login for both customers and restaurant partners, including password hashing, session/token management, and role-based access control. Integrate with Azure DevOps for code management and ensure compliance with data privacy regulations. Use /authentication-security-review-skill as needed.
 ```
 
-**Next step:** [### Step 6: Implement Retry and Circuit-Breaker Logic](#step-6-implement-retry-and-circuit-breaker-logic)
+**Next step:** [### Step 5: Develop Menu Management and Order Customization Features](#step-5-develop-menu-management-and-order-customization-features)
 
 ---
 
-### Step 6: Implement Retry and Circuit-Breaker Logic
-This step develops and integrates retry and circuit-breaker logic into the client wrapper, covering all failure modes from the error handling specification. It ensures graceful handling of transient errors, rate limits, and outages.
+### Step 5: Develop Menu Management and Order Customization Features
+This step builds features for restaurants to manage menu items and for customers to browse and customize orders, ensuring auditability and proper permissions.
 
 **Execute**
-1. Run `kiro agent bmad-agent-dev` to select the BMad Developer Agent.
-2. Enter the `/implement-retry-and-circuit-breaker-logic` command in the Kiro chat.
-3. Copy-paste the prompt below into the chat.
+1. In Claude Code chat, type `/develop-menu-management-and-order-customization-features`.
 
 ```text
-Agent: bmad-agent-dev
-Skill: resilience_pattern_implementation_skill
-
-Develop and integrate retry and circuit-breaker logic into the client wrapper, covering all failure modes identified in the error handling specification. Ensure that the implementation gracefully handles transient errors, rate limits, and service outages, with configurable thresholds and backoff strategies.
+Develop features for restaurants to add, edit, and remove menu items with images, descriptions, and prices, and for customers to browse, select, and customize orders. Ensure all changes are auditable and permissions are enforced per user role.
 ```
 
-**Next step:** [### Step 7: Run End-to-End Integration Tests Against Sandbox](#step-7-run-end-to-end-integration-tests-against-sandbox)
+**Next step:** [### Step 6: Integrate Shopping Cart, Payments, and Checkout](#step-6-integrate-shopping-cart-payments-and-checkout)
 
 ---
 
-### Step 7: Run End-to-End Integration Tests Against Sandbox
-This step executes comprehensive end-to-end integration tests against the API’s sandbox environment, covering all flows and error scenarios, and tagging test cases to this integration.
+### Step 6: Integrate Shopping Cart, Payments, and Checkout
+This step implements a shopping cart and secure checkout process, integrates payment gateways, ensures PCI compliance, and connects with Azure DevOps for code versioning.
 
 **Execute**
-1. Run `kiro agent conduct_integration_testing_agent` to select the Conduct Integration Testing Agent.
-2. Enter the `/run-end-to-end-integration-tests-against-sandbox` command in the Kiro chat.
-3. Copy-paste the prompt below into the chat.
+1. In Claude Code chat, type `/integrate-shopping-cart-payments-and-checkout`.
+2. Invoke the Payment & Checkout Integration Orchestrator agent by typing `@payment-checkout-integration-orchestrator`.
+3. Use the available skills:
+   - `/payment-gateway-integration-skill`
+   - `/secure-checkout-implementation-skill`
+   - `/transaction-error-handling-skill`
 
 ```text
-Agent: conduct_integration_testing_agent
-Skill: end_to_end_integration_testing_skill
-
-Execute comprehensive end-to-end integration tests against the third-party API’s sandbox environment, covering all supported flows and error scenarios. Tag test cases to this integration and ensure coverage of both happy-path and edge-case behaviors.
+@payment-checkout-integration-orchestrator Please implement a shopping cart and secure checkout process supporting credit/debit cards and digital wallets. Integrate payment gateways, ensure PCI compliance, and handle transaction errors gracefully. Connect with Azure DevOps for code versioning and pull requests. Use /payment-gateway-integration-skill, /secure-checkout-implementation-skill, and /transaction-error-handling-skill as needed.
 ```
 
-**Next step:** [### Step 8: Implement Secrets Management for API Keys](#step-8-implement-secrets-management-for-api-keys)
+**Next step:** [### Step 7: Implement Real-Time Order Tracking and Notifications](#step-7-implement-real-time-order-tracking-and-notifications)
 
 ---
 
-### Step 8: Implement Secrets Management for API Keys
-This step configures secure secrets management for API keys and credentials, ensuring no hardcoded values and documenting the secrets rotation policy.
+### Step 7: Implement Real-Time Order Tracking and Notifications
+This step develops real-time order tracking for customers and order management for restaurants, including status updates and reliable push/email notifications.
 
 **Execute**
-1. Enter the `/implement-secrets-management-for-api-keys` command in the Kiro chat.
-2. Copy-paste the prompt below into the chat.
+1. In Claude Code chat, type `/implement-real-time-order-tracking-and-notifications`.
 
 ```text
-Skill: secrets_management_skill
-
-Configure secure secrets management for API keys and credentials in the Demo environment, ensuring no hardcoded values in code or configuration. Use platform-approved vaults or environment variables, and document the secrets rotation policy for compliance.
+Develop real-time order tracking for customers and order management for restaurants, including status updates and push/email notifications. Ensure all updates are auditable and notifications are delivered reliably across devices.
 ```
 
-**Next step:** [### Step 9: Commit API Usage Documentation and Examples](#step-9-commit-api-usage-documentation-and-examples)
+**Next step:** [### Step 8: Test, Review, and Validate Security, Responsiveness, and Compliance](#step-8-test-review-and-validate-security-responsiveness-and-compliance)
 
 ---
 
-### Step 9: Commit API Usage Documentation and Examples
-This step writes and commits comprehensive API usage documentation and code examples, detailing formats, flows, error handling, and usage patterns.
+### Step 8: Test, Review, and Validate Security, Responsiveness, and Compliance
+This step conducts comprehensive testing for functionality, security, responsiveness, and regulatory compliance, validating the review/rating system and privacy controls, and enforcing code review via Azure DevOps.
 
 **Execute**
-1. Enter the `/commit-api-usage-documentation-and-examples` command in the Kiro chat.
-2. Copy-paste the prompt below into the chat.
+1. In Claude Code chat, type `/test-review-and-validate-security-responsiveness-and-compliance`.
+2. Invoke the Secure Release Validation Orchestrator agent by typing `@secure-release-validation-orchestrator`.
+3. Use the available skills:
+   - `/compliance-validation-skill`
+   - `/responsiveness-testing-skill`
 
 ```text
-Skill: api_usage_documentation_skill
-
-Write and commit comprehensive API usage documentation and code examples alongside the integration code, detailing request/response formats, authentication flows, error handling, and typical usage patterns. Ensure documentation is accessible to all Demo developers and stakeholders.
-```
-
-**Next step:** [### Step 10: Enable Production Rollout with Monitoring Alerts](#step-10-enable-production-rollout-with-monitoring-alerts)
-
----
-
-### Step 10: Enable Production Rollout with Monitoring Alerts
-This step configures and activates monitoring alerts for the API integration in production, covering error rates, latency, and availability. Production enablement is gated on live alerts and dashboards.
-
-**Execute**
-1. Run `kiro agent production_rollout_gatekeeper_agent` to select the Production Rollout Gatekeeper agent.
-2. Enter the `/enable-production-rollout-with-monitoring-alerts` command in the Kiro chat.
-3. Copy-paste the prompt below into the chat.
-
-```text
-Agent: production_rollout_gatekeeper_agent
-Skill: monitoring_alert_configuration_skill
-
-Configure and activate monitoring alerts for the third-party API integration in the Demo production environment, covering error rates, latency, and availability. Production enablement is gated on live alerts and dashboards, ensuring operational visibility before rollout.
+@secure-release-validation-orchestrator Please conduct comprehensive testing for functionality, security, responsiveness, and regulatory compliance. Validate review and rating system, data privacy controls, and ensure the app meets all business and engineering objectives. Use Azure DevOps for test management and code review enforcement. Use /compliance-validation-skill and /responsiveness-testing-skill as needed.
 ```
 
 **Workflow complete.**
 
 ## Coding standards
-
-- Secrets Via Secretsport
-- Security Baseline
-- Testing Coverage
+- No coding guidelines are specified for this workflow. (Bodies are auto-loaded by Claude Code if present.)
 
 ## Project context
-
-See `.frontier/project-context.md` for project context and `.frontier/docs/` for private documentation.
+See `.frontier/project-context.md` for governing project context and `.frontier/docs/` for private documentation.

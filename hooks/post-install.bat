@@ -18,7 +18,7 @@ set WARNINGS=0
 
 REM Check mandatory files
 echo Checking mandatory files...
-for %%f in (FRONTIER-MANIFEST.json FRONTIER-MANIFEST.md FRONTIER-SETUP.md .mcp.json) do (
+for %%f in (FRONTIER-SETUP.md .mcp.json) do (
   if not exist "%%f" (
     echo   WARNING: Missing %%f
     set /a WARNINGS+=1
@@ -39,19 +39,6 @@ if exist ".claude" (
       echo   WARNING: %%f -- missing YAML frontmatter
       set /a WARNINGS+=1
     )
-  )
-)
-
-REM Read manifest and show quality score
-if exist "FRONTIER-MANIFEST.json" (
-  for /f "delims=" %%s in ('python -c "import json; d=json.load(open('FRONTIER-MANIFEST.json')); print(d.get('overall_status','unknown'))" 2^>nul') do set STATUS=%%s
-  for /f "delims=" %%s in ('python -c "import json; d=json.load(open('FRONTIER-MANIFEST.json')); r=d.get('ide_results',{}); print((r.get('claude-code') or r.get('claude_code') or next(iter(r.values()),{})).get('score','?'))" 2^>nul') do set SCORE=%%s
-  echo.
-  echo Kit status:    %STATUS%
-  echo Quality score: %SCORE%/100
-  if "%STATUS%"=="needs_review" (
-    echo   WARNING: Some checks need review -- see FRONTIER-MANIFEST.md for details
-    set /a WARNINGS+=1
   )
 )
 

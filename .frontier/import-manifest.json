@@ -1,0 +1,410 @@
+{
+  "manifest_version": 1,
+  "workflow": {
+    "name": "Online Food Ordering App End-to-End SDLC Workflow",
+    "description": "A structured workflow to design, implement, and validate a secure, user-friendly online food ordering app with menu management, order tracking, responsive UI, and compliance with privacy regulations.",
+    "steps": [
+      {
+        "id": "step_1",
+        "name": "Document Functional and Non-Functional Requirements",
+        "assets": [
+          {
+            "slug": "requirements_analyst",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "agent",
+            "workflow_asset_id": "1c8d863c-895b-4d45-942d-3a67a213e582"
+          },
+          {
+            "slug": "requirements_gathering_skill",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "skill",
+            "workflow_asset_id": "21dcb6b8-2ae0-4210-ac7a-e29a41f791a6"
+          },
+          {
+            "slug": "stakeholder_interview_facilitation_skill",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "skill",
+            "workflow_asset_id": "848e59c1-0001-4c9b-ad87-c4d7a285c947"
+          },
+          {
+            "slug": "acceptance_criteria_authoring_skill",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "skill",
+            "workflow_asset_id": "1cc2991b-c659-443b-9d68-92e427a4370a"
+          }
+        ],
+        "status": "done",
+        "domains": [
+          "requirements",
+          "business-analysis"
+        ],
+        "persona": "business-analyst",
+        "exit_gate": "Requirements document is reviewed and approved by stakeholders.",
+        "depends_on": [],
+        "description": "Gather and document detailed requirements for the online food ordering app, including user interface needs, secure registration and login for both customers and restaurant partners, menu management, shopping cart, payment integration, order tracking, review system, responsiveness, and regulatory compliance. Capture all business objectives and engineering constraints as outlined in the project context.",
+        "cited_chunks": [],
+        "artifact_name": "specs/online-food-ordering-app/requirements.md",
+        "command_content": "Objective: The goal of this step is to gather and document comprehensive functional and non-functional requirements for the online food ordering app, ensuring alignment with business objectives, engineering constraints, and regulatory compliance.\n\nSub-tasks:\n1. Review the business context, objectives, and engineering principles provided in the project documentation.\n2. Identify and list all stakeholders (customers, restaurant partners, platform admins, security/compliance officers).\n3. Facilitate structured interviews or workshops with stakeholders to elicit requirements for user registration, login, menu management, shopping cart, payment integration, order tracking, review system, responsive UI, and privacy compliance.\n4. Document functional requirements, including user flows, system features, and integration points.\n5. Document non-functional requirements, such as security, performance, scalability, accessibility, and regulatory/privacy compliance.\n6. Capture acceptance criteria for each major feature and ensure traceability to business objectives.\n7. Validate requirements for completeness, clarity, and testability.\n8. Circulate the draft requirements document to stakeholders for review and feedback.\n9. Incorporate feedback and finalize the requirements document.\n\nTools & Techniques: Use the 'Requirements Gathering' skill for structured elicitation, 'Stakeholder Interview Facilitation' for interviews/workshops, and 'Acceptance Criteria Authoring' for clear criteria. Document using markdown in the specified artifact location.\n\nOutput: Save the requirements specification as 'specs/online-food-ordering-app/requirements.md', following any richer structure defined by the project's requirements gathering skill.\n\nDefinition of Done: The requirements document is complete, reviewed, and formally approved by all relevant stakeholders, meeting the exit gate criteria.",
+        "required_capabilities": [
+          "requirements elicitation",
+          "stakeholder management"
+        ]
+      },
+      {
+        "id": "step_2",
+        "name": "Draft User Experience and Interface Design",
+        "assets": [
+          {
+            "slug": "figma",
+            "source": "existing",
+            "asset_type": "mcp_server",
+            "workflow_asset_id": "df54474f-b797-4600-bd49-7b24bb6d0c1d"
+          },
+          {
+            "slug": "drawio-mcp-server",
+            "source": "existing",
+            "asset_type": "mcp_server",
+            "workflow_asset_id": "f228b833-85c0-42e4-8d35-ecf87c12d9ea"
+          },
+          {
+            "slug": "wireframe_design_skill",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "skill",
+            "workflow_asset_id": "979ab748-6dea-4c34-9902-fa238ee17ef2"
+          },
+          {
+            "slug": "user_flow_mapping_skill",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "skill",
+            "workflow_asset_id": "f462dafb-71d9-4a0a-bef5-60cb39128c0e"
+          },
+          {
+            "slug": "ux_ui_design_orchestrator",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "agent",
+            "workflow_asset_id": "abad8c19-cb08-4065-b664-0fc4a34cc7f7"
+          }
+        ],
+        "status": "done",
+        "domains": [
+          "ux",
+          "frontend"
+        ],
+        "persona": "ux-designer",
+        "exit_gate": "UX/UI design artifacts are validated for usability and responsiveness.",
+        "depends_on": [
+          "step_1"
+        ],
+        "description": "Design wireframes and user flows for the app, ensuring a user-friendly interface for browsing menus, customizing orders, managing carts, and tracking orders. The design must be responsive for both mobile and desktop, and include flows for registration, login, and reviews.",
+        "cited_chunks": [],
+        "artifact_name": "specs/online-food-ordering-app/design.md",
+        "command_content": "Objective: Design intuitive, responsive wireframes and user flows for the online food ordering app, ensuring seamless menu browsing, order customization, cart management, order tracking, and flows for registration, login, and reviews.\n\nSub-tasks:\n1. Identify key user journeys: menu browsing, order customization, cart management, order tracking, registration, login, and review submission.\n2. Draft initial wireframes for each journey using Figma or Draw.io, ensuring clarity and accessibility.\n3. Map user flows visually, showing step-by-step navigation and decision points for each journey.\n4. Apply responsive design principles to ensure usability across mobile and desktop devices.\n5. Review wireframes and flows for usability, accessibility, and privacy compliance (e.g., minimal PII collection, clear consent prompts).\n6. Solicit feedback from stakeholders or conduct a peer review; iterate as needed.\n7. Validate final designs against usability and responsiveness criteria.\n\nTools & Techniques: Use Figma and Draw.io for wireframe and flow creation. Apply usability validation and responsive UI design methodologies. Reference privacy and accessibility guidelines.\n\nOutput: Save finalized wireframes and user flow diagrams in 'specs/online-food-ordering-app/design.md', or in a richer multi-file structure if defined by the project's spec-generation skill.\n\nDefinition of Done: The design artifacts are validated for usability and responsiveness, covering all required user journeys and compliance flows, and are ready for handoff to frontend implementation.",
+        "required_capabilities": [
+          "wireframing",
+          "responsive design",
+          "user flow mapping"
+        ]
+      },
+      {
+        "id": "step_3",
+        "name": "Define API Contracts and Data Models",
+        "assets": [
+          {
+            "slug": "api_specification_authoring_skill",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "skill",
+            "workflow_asset_id": "09e58933-c73b-4f4b-971e-8d2dc9d12534"
+          },
+          {
+            "slug": "data_modeling_skill",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "skill",
+            "workflow_asset_id": "2847dd63-e408-4ca2-80d7-1b2124895d38"
+          },
+          {
+            "slug": "api_contract_review_orchestrator",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "agent",
+            "workflow_asset_id": "57a85c6a-d2f8-4dba-a928-8a439681759a"
+          }
+        ],
+        "status": "done",
+        "domains": [
+          "backend",
+          "api",
+          "security"
+        ],
+        "persona": "solution-architect",
+        "exit_gate": "API contracts and data models are reviewed for completeness and compliance.",
+        "depends_on": [
+          "step_2"
+        ],
+        "description": "Specify the REST API contracts and data models for secure user registration, login, menu management, order processing, payment integration, review system, and notifications. Ensure all endpoints and data flows comply with privacy and security requirements.",
+        "cited_chunks": [],
+        "artifact_name": "specs/online-food-ordering-app/user-stories.md",
+        "command_content": "Objective: Define comprehensive, secure, and privacy-compliant REST API contracts and data models for the online food ordering app, ensuring all functional domains (user management, menu, orders, payments, reviews, notifications) are covered and compliant.\n\nSub-tasks:\n1. Analyze the user stories and business requirements to enumerate all necessary API endpoints and data entities.\n2. Draft REST API contracts for each functional area, specifying endpoints, HTTP methods, request/response schemas, authentication/authorization requirements, and error handling.\n3. Design data models for all core entities (users, menu items, orders, payments, reviews, notifications), including field types, validation rules, and relationships.\n4. Annotate each endpoint and data flow with privacy and security considerations (e.g., PII handling, encryption, access control, data minimization).\n5. Cross-check all contracts and models against privacy regulations (GDPR, CCPA, etc.) and the Sonata Responsible AI framework to ensure no PII is processed without explicit consent and data residency controls are in place.\n6. Review the draft specification for completeness, correctness, and compliance, involving relevant stakeholders if needed.\n7. Save the final specification as 'specs/online-food-ordering-app/user-stories.md' (or follow the richer structure if defined by the project's spec-generation skill).\n\nTools & Techniques: Use structured API specification methodologies (e.g., OpenAPI/Swagger syntax for REST), data modeling best practices, and privacy/security compliance checklists. Leverage the 'API Specification Authoring' and 'Data Modeling' skills.\n\nOutput: A complete, reviewed API and data model specification saved in the designated artifact location.\n\nDefinition of Done: The API contracts and data models are reviewed, validated for completeness and compliance, and approved by relevant stakeholders, satisfying the exit gate.",
+        "required_capabilities": [
+          "API design",
+          "data modeling",
+          "security best practices"
+        ]
+      },
+      {
+        "id": "step_4",
+        "name": "Implement Secure User Registration and Login",
+        "assets": [
+          {
+            "slug": "azure-devops-repos",
+            "source": "existing",
+            "asset_type": "mcp_server",
+            "workflow_asset_id": "f5f72a5f-e916-49c7-baa0-3ea2197c1b43"
+          },
+          {
+            "slug": "authentication_security_review_skill",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "skill",
+            "workflow_asset_id": "828a213b-efdf-49b5-a07b-01354564487c"
+          },
+          {
+            "slug": "registration_login_orchestrator_agent",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "agent",
+            "workflow_asset_id": "54ed7805-7713-4a61-9a34-9a9e0a74a4f4"
+          }
+        ],
+        "status": "done",
+        "domains": [
+          "backend",
+          "security",
+          "frontend"
+        ],
+        "persona": "backend-developer",
+        "exit_gate": "Registration and login flows are implemented and security-reviewed.",
+        "depends_on": [
+          "step_3"
+        ],
+        "description": "Develop backend and frontend components for secure registration and login for both customers and restaurant partners, including password hashing, session/token management, and role-based access control. Integrate with Azure DevOps for code management and ensure compliance with data privacy regulations.",
+        "cited_chunks": [],
+        "artifact_name": "specs/online-food-ordering-app/tasks.md",
+        "command_content": "Objective: Implement secure, privacy-compliant user registration and login flows for both customers and restaurant partners, integrating backend and frontend components and ensuring robust security and auditability.\n\nSub-tasks:\n1. Design API specifications for registration and login endpoints, including role-based access control and data privacy considerations.\n2. Implement backend logic for user registration and login using secure password hashing (e.g., bcrypt/argon2), session or token management (JWT or secure cookies), and role assignment.\n3. Develop frontend UI components for registration and login, ensuring responsive design and clear user feedback.\n4. Integrate backend and frontend, validating end-to-end flows for both user types.\n5. Write automated tests to achieve \u226580% coverage for authentication logic and UI flows.\n6. Conduct a security scan of authentication code (e.g., dependency check, static analysis) and review for compliance with privacy regulations (e.g., GDPR, CCPA).\n7. Submit code to Azure DevOps Repos, ensuring all commits trigger CI and pre-commit hooks for linting, testing, and security checks.\n8. Open a pull request and request code review from security and engineering peers.\n9. Address all review feedback and document security/privacy measures in the project artifact.\n\nTools & Techniques: FastAPI (backend), Angular (frontend), bcrypt/argon2, JWT/secure cookies, Azure DevOps Repos (for code management, PRs, and CI), static analysis tools, automated test frameworks, code review procedures, privacy compliance checklist.\n\nOutput: Save all implementation notes, API specs, and compliance documentation to specs/online-food-ordering-app/tasks.md (or the richer structure if defined in the project\u2019s spec-generation skill).\n\nDefinition of Done: Registration and login flows for both user types are fully implemented, pass all security and privacy checks, achieve \u226580% test coverage, and have been reviewed and approved by security and engineering peers.",
+        "required_capabilities": [
+          "authentication",
+          "authorization",
+          "secure coding"
+        ]
+      },
+      {
+        "id": "step_5",
+        "name": "Develop Menu Management and Order Customization Features",
+        "assets": [
+          {
+            "slug": "menu_management_order_customization_precommit_hook",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "hook",
+            "workflow_asset_id": "b7b86d6a-79ba-4c22-a547-700f0d105ddb"
+          }
+        ],
+        "status": "done",
+        "domains": [
+          "frontend",
+          "backend"
+        ],
+        "persona": "frontend-developer",
+        "exit_gate": "Menu management and order customization features are functionally complete.",
+        "depends_on": [
+          "step_4"
+        ],
+        "description": "Build features for restaurants to add, edit, and remove menu items with images, descriptions, and prices, and for customers to browse, select, and customize orders. Ensure all changes are auditable and permissions are enforced per user role.",
+        "cited_chunks": [],
+        "artifact_name": "specs/online-food-ordering-app/tasks.md",
+        "command_content": "**Objective**: Implement and validate secure, auditable menu management and order customization features for the online food ordering app, ensuring all changes are permissioned and compliant with privacy and audit requirements.\n\n**Sub-tasks**:\n1. Design and implement backend endpoints for menu item CRUD (create, read, update, delete) operations, including image upload, description, and price management, with audit logging and role-based access control.\n2. Build frontend components for restaurant staff to manage menu items and for customers to browse, select, and customize orders, ensuring a responsive and intuitive UI.\n3. Integrate order customization logic, allowing customers to select options, add notes, and review their selections before checkout.\n4. Enforce permissions so only authorized users (e.g., restaurant admins) can modify menu items, and all changes are logged for auditability.\n5. Write and maintain automated tests to ensure \u226580% coverage for all new features.\n6. Validate all code changes with pre-commit and on-PR-open hooks for linting, security, and test coverage.\n7. Document API endpoints, permission models, and audit mechanisms in the project documentation.\n\n**Tools & Techniques**: Use FastAPI for backend, Angular for frontend, Docker Compose for orchestration, and Azure DevOps Repos for version control. Employ automated hooks for pre-commit and pull request validation.\n\n**Output**: Save all implementation and documentation updates in the repository under `specs/online-food-ordering-app/tasks.md` and relevant source code directories.\n\n**Definition of Done**: Menu management and order customization features are functionally complete, permissions and audit logging are enforced, automated tests pass with \u226580% coverage, and all code passes pre-commit and on-PR-open validation hooks.",
+        "required_capabilities": [
+          "CRUD operations",
+          "role-based UI",
+          "image handling"
+        ]
+      },
+      {
+        "id": "step_6",
+        "name": "Integrate Shopping Cart, Payments, and Checkout",
+        "assets": [
+          {
+            "slug": "azure-devops-repos",
+            "source": "existing",
+            "asset_type": "mcp_server",
+            "workflow_asset_id": "f5f72a5f-e916-49c7-baa0-3ea2197c1b43"
+          },
+          {
+            "slug": "payment_checkout_integration_orchestrator",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "agent",
+            "workflow_asset_id": "d47947a8-207f-4cf9-b3ef-acc53fe7a1b2"
+          },
+          {
+            "slug": "payment_gateway_integration_skill",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "skill",
+            "workflow_asset_id": "183ac547-7477-4212-b18e-60078b572b80"
+          },
+          {
+            "slug": "secure_checkout_implementation_skill",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "skill",
+            "workflow_asset_id": "964c5514-bf71-44e2-b7ec-dce204b255ef"
+          },
+          {
+            "slug": "transaction_error_handling_skill",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "skill",
+            "workflow_asset_id": "29696e2e-1ec8-466d-b052-04f2cf2059f6"
+          }
+        ],
+        "status": "done",
+        "domains": [
+          "backend",
+          "payments",
+          "security"
+        ],
+        "persona": "integration-developer",
+        "exit_gate": "Payment and checkout flows are integrated and pass security checks.",
+        "depends_on": [
+          "step_5"
+        ],
+        "description": "Implement a shopping cart and secure checkout process supporting credit/debit cards and digital wallets. Integrate payment gateways, ensure PCI compliance, and handle transaction errors gracefully. Connect with Azure DevOps for code versioning and pull requests.",
+        "cited_chunks": [],
+        "artifact_name": "specs/online-food-ordering-app/tasks.md",
+        "command_content": "Objective: Integrate a secure, user-friendly shopping cart and checkout process into the online food ordering app, supporting credit/debit cards and digital wallets, while ensuring PCI compliance and robust error handling. This step is critical for enabling seamless order placement and payment, and must meet strict security and usability standards.\n\nSub-tasks:\n1. Design and implement the shopping cart backend logic, ensuring accurate item management and price calculation.\n2. Integrate one or more payment gateways (e.g., Stripe, PayPal, or similar) to support credit/debit cards and digital wallets, using their official SDKs/APIs.\n3. Implement a secure checkout flow, including order summary, payment method selection, and confirmation screens.\n4. Ensure all payment data is handled in accordance with PCI DSS requirements; do not store sensitive card data on your servers.\n5. Implement robust transaction error handling, providing clear user feedback and logging errors for auditability.\n6. Write automated tests to cover at least 80% of the new code, including edge cases and error scenarios.\n7. Commit all code changes to Azure DevOps Repos, following clean code and meaningful naming conventions.\n8. Open a pull request in Azure DevOps for code review, ensuring that security and compliance checks are triggered automatically (pre-commit and on-PR-open hooks).\n9. Address all code review feedback and ensure that the payment and checkout flows pass automated security checks.\n\nTools & Techniques: Use FastAPI for backend logic, official payment gateway SDKs/APIs, Docker Compose for orchestration, Azure DevOps Repos for version control, and automated test frameworks (e.g., pytest). Apply PCI Compliance Validation and Secure Checkout Implementation skills. Trigger code review and security scan hooks on commit and PR open.\n\nOutput: Save all implementation and test code in the appropriate backend service directory. Document the integration steps and error handling in 'specs/online-food-ordering-app/tasks.md'.\n\nDefinition of Done: Payment and checkout flows are fully integrated, pass all automated security and compliance checks, and have been reviewed and approved via Azure DevOps pull request. All transaction errors are handled gracefully, and the implementation meets PCI compliance.",
+        "required_capabilities": [
+          "payment gateway integration",
+          "PCI compliance",
+          "transaction handling"
+        ]
+      },
+      {
+        "id": "step_7",
+        "name": "Implement Real-Time Order Tracking and Notifications",
+        "assets": [
+          {
+            "slug": "order_tracking_notification_validation_hook",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "hook",
+            "workflow_asset_id": "1eeb380a-a656-4cb4-ad5e-f2d87e288f40"
+          }
+        ],
+        "status": "done",
+        "domains": [
+          "backend",
+          "notifications",
+          "reliability"
+        ],
+        "persona": "backend-developer",
+        "exit_gate": "Order tracking and notification features are tested and verified for reliability.",
+        "depends_on": [
+          "step_6"
+        ],
+        "description": "Develop real-time order tracking for customers and order management for restaurants, including status updates and push/email notifications. Ensure all updates are auditable and notifications are delivered reliably across devices.",
+        "cited_chunks": [],
+        "artifact_name": "specs/online-food-ordering-app/tasks.md",
+        "command_content": "**Objective**: Implement and validate real-time order tracking and notifications for the online food ordering app, ensuring reliable, auditable updates and cross-device notification delivery.\n\n**Sub-tasks**:\n1. Design and implement backend endpoints and event streams for order status updates (e.g., placed, accepted, prepared, out for delivery, delivered).\n2. Integrate real-time notification mechanisms (push/email) for customers and restaurants, ensuring delivery across devices.\n3. Implement audit logging for all order status changes and notification events.\n4. Develop automated tests to verify reliability and correctness of order tracking and notification flows.\n5. Configure hooks to enforce validation of order tracking and notification code before commit, on pull request open, and after merge.\n6. Document the implementation and testing results in `specs/online-food-ordering-app/tasks.md`.\n\n**Tools & Techniques**: Use FastAPI for backend endpoints, WebSocket or similar for real-time updates, email/push notification APIs, and Azure DevOps hooks for CI validation. Employ automated testing frameworks (e.g., pytest) and audit logging libraries.\n\n**Output**: Save implementation details, test results, and audit logs in `specs/online-food-ordering-app/tasks.md` or as per the project's output folder structure.\n\n**Definition of Done**: The order tracking and notification features are fully implemented, tested for reliability, and verified to deliver notifications across devices with auditable logs. All code passes pre-commit, on-PR-open, and post-merge validation hooks.",
+        "required_capabilities": [
+          "real-time data",
+          "notification systems",
+          "audit logging"
+        ]
+      },
+      {
+        "id": "step_8",
+        "name": "Test, Review, and Validate Security, Responsiveness, and Compliance",
+        "assets": [
+          {
+            "slug": "azure-devops-repos",
+            "source": "existing",
+            "asset_type": "mcp_server",
+            "workflow_asset_id": "f5f72a5f-e916-49c7-baa0-3ea2197c1b43"
+          },
+          {
+            "slug": "secure_release_validation_orchestrator",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "agent",
+            "workflow_asset_id": "46193d12-96bd-4855-8f1b-22b2d0c2359b"
+          },
+          {
+            "slug": "compliance_validation_skill",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "skill",
+            "workflow_asset_id": "eee3f8a1-d5a3-4412-a0da-f9e2a31d1cec"
+          },
+          {
+            "slug": "responsiveness_testing_skill",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "skill",
+            "workflow_asset_id": "37008406-7ff5-46f4-ad92-11089993380b"
+          },
+          {
+            "slug": "on_pr_open_test_and_review_hook",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "hook",
+            "workflow_asset_id": "b11093cd-fb26-47a7-855c-228648a2c7fe"
+          },
+          {
+            "slug": "pre_merge_compliance_gate_hook",
+            "source": "ai_generated",
+            "status": "ready",
+            "asset_type": "hook",
+            "workflow_asset_id": "95d55a3f-d865-430f-bc5b-0fa9b073fadc"
+          }
+        ],
+        "status": "done",
+        "domains": [
+          "qa",
+          "security",
+          "compliance"
+        ],
+        "persona": "qa-tester",
+        "exit_gate": "All tests pass, code reviews are complete, and compliance is verified before release.",
+        "depends_on": [
+          "step_7"
+        ],
+        "description": "Conduct comprehensive testing for functionality, security, responsiveness, and regulatory compliance. Validate review and rating system, data privacy controls, and ensure the app meets all business and engineering objectives. Use Azure DevOps for test management and code review enforcement.",
+        "cited_chunks": [],
+        "artifact_name": "specs/online-food-ordering-app/test-plan.md",
+        "command_content": "Objective: Ensure the online food ordering app is secure, fully functional, responsive, and compliant with privacy regulations before release, meeting all business and engineering objectives.\n\nSub-tasks:\n1. Retrieve the latest codebase and test plan from Azure DevOps Repos.\n2. Author and execute comprehensive test cases covering all functional requirements, security controls, responsiveness (across devices), and regulatory compliance (privacy, data handling, consent flows).\n3. Validate the review and rating system for correctness, abuse prevention, and data privacy.\n4. Perform automated and manual security scans (e.g., OWASP Top 10, input validation, authentication/authorization checks).\n5. Conduct UI responsiveness tests using browser/device emulators and accessibility tools.\n6. Document all test results, issues, and remediation actions in the test plan artifact.\n7. Initiate and enforce code review via Azure DevOps Pull Requests, ensuring all code is reviewed and approved before merge.\n8. Verify that all compliance requirements (privacy, consent, data residency) are met and documented.\n9. Block release until all tests pass, code reviews are complete, and compliance is verified.\n\nTools & Techniques: Azure DevOps Repos/Boards for code, test management, and PR enforcement; automated test runners; security scanning tools; browser/device emulators; compliance checklists.\n\nOutput: Save the updated and validated test plan as 'specs/online-food-ordering-app/test-plan.md', including test results, code review records, and compliance verification.\n\nDefinition of Done: All tests (functional, security, responsiveness, compliance) pass; code reviews are complete and approved in Azure DevOps; compliance is verified and documented; the test plan artifact is updated and ready for release.",
+        "required_capabilities": [
+          "test automation",
+          "security testing",
+          "compliance validation"
+        ]
+      }
+    ],
+    "global_instructions": "",
+    "tags": [],
+    "mcp_overrides": {},
+    "default_workspace_config": null,
+    "project_type": "standard"
+  },
+  "source_workflow_id": "0dc2ee04-7dc6-4b17-8064-0737f9ebbe85",
+  "exported_at": "2026-08-05T13:56:26.032140+00:00",
+  "ai_tool": "claude-code"
+}

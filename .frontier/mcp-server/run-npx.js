@@ -6,9 +6,24 @@
  * and the global npm's npx.cmd can be an older/broken version. This wrapper
  * resolves the correct npx.cmd by preferring the one that ships alongside the
  * current node.exe (same directory), then scanning PATH for other npx.cmd files,
- * and finally falling back to a plain cmd /c npx call.
- *   Windows  → cmd /c "<resolved-npx.cmd>" -y <pkg> [args...]
+ * and finally falling back to a plain npx.cmd call.
+ *   Windows  → spawn("<resolved-npx.cmd>", ["-y", <pkg>, ...], {shell:true})
  *   Mac/Linux → npx -y <pkg> [args...]
+ *
+ * IMPORTANT: on Windows this MUST use spawn's built-in `shell: true` handling
+ * rather than manually spawning `cmd /c <npx.cmd> ...` as a hand-rolled nested
+ * process. The manual double-hop (node → our own literal "cmd" child →
+ * npx.cmd → the actual package binary) reliably fails with a bare
+ * "Connection closed" — the MCP handshake never completes — specifically when
+ * launched by Claude Code (a GUI/extension-host parent) rather than an
+ * interactive terminal, even though the identical command works fine when run
+ * by hand from a console. Confirmed via controlled A/B test: fixing an
+ * unrelated stale-file bundling bug alone (2026-07-13, see workflow_service.py
+ * _mcp_wrappers_root) did NOT resolve the failure — this cmd/c double-hop is a
+ * genuine, separate cause. `shell: true` lets Node's own well-tested internal
+ * cmd.exe wrapping handle the .cmd invocation and argument quoting instead,
+ * which is far more robust across different parent-process contexts than a
+ * hand-rolled spawn (2026-07-13).
  *
  * Usage in .mcp.json:
  *   "command": "node",
@@ -51,17 +66,21 @@ const fs   = require('fs');
 const IS_WIN = process.platform === 'win32';
 const pkgAndArgs = process.argv.slice(2);
 
-let cmd, args;
+let child;
 if (IS_WIN) {
   const npxCmd = _resolveNpxCmd();
-  cmd  = 'cmd';
-  args = ['/c', npxCmd, '-y', ...pkgAndArgs];
+  // Quote defensively — default Node.js/npm installs commonly live under
+  // "C:\Program Files\nodejs", and a space in the path breaks an unquoted
+  // shell:true command string.
+  child = spawn(`"${npxCmd}"`, ['-y', ...pkgAndArgs], {
+    stdio: 'inherit',
+    env: process.env,
+    shell: true,
+    windowsHide: true,
+  });
 } else {
-  cmd  = 'npx';
-  args = ['-y', ...pkgAndArgs];
+  child = spawn('npx', ['-y', ...pkgAndArgs], { stdio: 'inherit', env: process.env });
 }
-
-const child = spawn(cmd, args, { stdio: 'inherit', env: process.env });
 
 child.on('exit',  code => process.exit(code ?? 0));
 child.on('error', err  => {

@@ -18,7 +18,7 @@ WARNINGS=0
 
 # Check mandatory files
 echo "Checking mandatory files..."
-for f in FRONTIER-MANIFEST.json FRONTIER-MANIFEST.md FRONTIER-SETUP.md .mcp.json; do
+for f in FRONTIER-SETUP.md .mcp.json; do
   if [ ! -f "$f" ]; then
     echo "  ⚠️  Missing: $f"
     WARNINGS=$((WARNINGS + 1))
@@ -39,19 +39,6 @@ if [ -d ".claude" ]; then
       WARNINGS=$((WARNINGS + 1))
     fi
   done < <(find .claude -name "*.md" -print0 2>/dev/null)
-fi
-
-# Read manifest
-if [ -f "FRONTIER-MANIFEST.json" ]; then
-  STATUS=$(python3 -c "import json; d=json.load(open('FRONTIER-MANIFEST.json')); print(d.get('overall_status','unknown'))" 2>/dev/null || echo "unknown")
-  SCORE=$(python3 -c "import json; d=json.load(open('FRONTIER-MANIFEST.json')); r=d.get('ide_results',{}); print((r.get('claude-code') or r.get('claude_code') or next(iter(r.values()),{})).get('score','?'))" 2>/dev/null || echo "?")
-  echo ""
-  echo "Kit status:    $STATUS"
-  echo "Quality score: $SCORE/100"
-  if [ "$STATUS" = "needs_review" ]; then
-    echo "  ⚠️  Some checks need review — see FRONTIER-MANIFEST.md for details"
-    WARNINGS=$((WARNINGS + 1))
-  fi
 fi
 
 # ── Cursor: merge frontier-cursor-sync into the global ~/.cursor/mcp.json ──

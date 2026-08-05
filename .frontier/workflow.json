@@ -1,6 +1,6 @@
 {
-  "workflow_id": "d9dc2620-060a-47f7-8441-0874dee0eaec",
-  "workflow_name": "Third-Party API Integration Workflow",
-  "frontier_url": "http://localhost:8000",
-  "api_key": "frt_ac9b92615f1338351d3995ba555aeb36f4a785afa490c09057b4aecd567a9d46"
+  "workflow_id": "0dc2ee04-7dc6-4b17-8064-0737f9ebbe85",
+  "workflow_name": "Online Food Ordering App End-to-End SDLC Workflow",
+  "frontier_url": "https://ca-frontier-gateway-dev.calmsand-29c2201f.centralindia.azurecontainerapps.io",
+  "api_key": "frt_00708b7274a023c6cacdb6b8c9117e978c85d515928be0a5f82b193b7ccb56b3"
 }

@@ -34,14 +34,14 @@ function cmdExists(cmd) {
 
 function runExec(cmd) {
   try {
-    execSync(cmd, { stdio: ['ignore', process.stderr, process.stderr], timeout: 120000 }); // nosemgrep
+    execSync(cmd, { stdio: ['ignore', process.stderr, process.stderr], timeout: 120000 });
     return true;
   } catch { return false; }
 }
 
 function launch(exe, preArgs) {
   const args  = [...preArgs, ...pkgAndArgs];
-  const child = spawn(exe, args, { // nosemgrep
+  const child = spawn(exe, args, {
     stdio: 'inherit',
     env:   process.env,
     // On Windows, shell:true is needed so PATH updates are respected.
@@ -60,7 +60,7 @@ function main() {
   if (pkg.startsWith('@')) {
     log(`Detected npm package "${pkg}" — delegating to run-npx.js`);
     const npxRunner = path.join(__dirname, 'run-npx.js');
-    const child = spawn(process.execPath, [npxRunner, ...pkgAndArgs], { // nosemgrep
+    const child = spawn(process.execPath, [npxRunner, ...pkgAndArgs], {
       stdio: 'inherit',
       env:   process.env,
       ...(IS_WIN && { shell: true }),

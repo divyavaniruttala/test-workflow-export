@@ -1,106 +1,73 @@
 # Statement of Work / RFP
 
-### Statement_of_Work_RFP
+### RFP_Tool_Schema_Routing_POC
 
 ## Project Overview
-The project involves building an enterprise marketplace platform for an organization to streamline vendor onboarding, catalog management, workflows, approvals, analytics, and integrations. The solution addresses the need for scalable and secure vendor management with AI-assisted workflow generation.
+The project will build a proof-of-concept (POC) tool-schema routing layer for an internal LLM agent platform at [Company Name]. The goal is to enable the agent to receive only the schemas of tools relevant to each user question, rather than all available tool schemas, thereby improving efficiency and accuracy as the tool catalog scales.
 
 ## Objectives & Success Criteria
-- Enable efficient vendor onboarding and authentication.
-- Provide robust catalog and asset management capabilities.
-- Implement AI-assisted workflow generation and approvals.
-- Deliver comprehensive reporting and analytics functionality.
-- Ensure platform scalability, security, and cloud-native architecture.
-- Pass functional testing, security validation, and meet performance targets.
+- Demonstrate that selective schema routing (top-2/top-3 tools) reduces input tokens and latency compared to the all-schemas baseline.
+- Maintain or improve tool-selection accuracy and end-to-end agent task success.
+- Achieve zero exposure of unauthorized tool schemas via permission filtering.
+- Achieve retrieval recall@3 ≥ [90]% on the test set.
+- Achieve ≥ [40]% input-token reduction vs. baseline.
+- Provide reproducible evaluation results across all required metrics.
 
 ## Scope
 ### In Scope
-- Vendor onboarding and authentication modules.
-- Workflow engine with AI-assisted workflow generation.
-- Marketplace functionality.
-- Asset management features.
-- Reporting and analytics tools.
-- API development and integrations.
-- Source code, documentation, deployment scripts, and training.
+- Design and implementation of five modules:
+  - Tool Embeddings (vectorization and indexing)
+  - Tool Classification (mapping questions to tools/categories)
+  - Top-K Tool Retrieval (configurable k, ranked results)
+  - Schema Compression (lossless reduction of schema tokens)
+  - Permission Filtering (role-based tool access)
+- Evaluation harness for controlled A/B/C testing and metric reporting.
+- Results dashboard/report with comparison tables and charts.
+- Configuration for sensitivity analysis (vary k, compression, retrieval strategy).
+- Documentation and knowledge transfer.
 
 ### Out of Scope
-- Not specified.
+- Production hardening, high availability, autoscaling, multi-region deployment.
+- Full enterprise IAM integration (stubbed policy set only).
+- UI beyond minimal results/inspection view.
+- Migration of live production traffic.
 
 ## Key Stakeholders
-| Role                | Responsibility                  | Organisation      |
-|---------------------|---------------------------------|-------------------|
-| Product Owner       | Define requirements, approve deliverables | Not specified     |
-| End Users           | Use marketplace platform         | Not specified     |
-| Technical Lead      | Oversee technical implementation | Not specified     |
+
+| Role               | Responsibility                               | Organisation     |
+|--------------------|----------------------------------------------|------------------|
+| Product Owner      | Requirements, acceptance, test-set approval   | [Company Name]   |
+| Technical Lead     | Architecture review, module approval          | [Company Name]   |
+| End Users          | Provide test questions, validate outcomes     | [Company Name]   |
+| Agent Platform Dev | Integration support, tool schema provision    | [Company Name]   |
 
 ## Deliverables
-1. Source code for the marketplace platform.
-2. APIs for integrations.
-3. Documentation for platform usage and APIs.
-4. Deployment scripts.
-5. Training materials.
+1. Solution Design Document (architecture, module design, evaluation methodology)
+2. POC Codebase (modules M1–M5 + evaluation harness, setup instructions)
+3. Deployed POC (sandbox pipeline with configurable arms)
+4. Evaluation Report (full A/B/C results, methodology, raw logs)
+5. Recommendations Report (findings, failure-mode analysis, roadmap, config recommendations)
+6. Demo & Handover (live demo, knowledge-transfer sessions)
 
 ## Timeline & Milestones
-Not specified.
+- Discovery & Design: Weeks 1–2
+- Build: Weeks 2–4
+- Evaluation: Weeks 5–6
+- Reporting & Handover: Weeks 6–7
 
 ## Technical Constraints & Assumptions
-- Platform must be cloud-native.
-- Solution must be scalable and secure.
-- AI-assisted workflow generation required.
+- Sandbox environment provided by [Company].
+- Tool schemas, permission policy set, and test questions supplied by [Company].
+- Agent model for evaluation specified by [Company] (e.g., Claude Sonnet); embedding model proposed by vendor, approved by [Company].
+- Synthetic or anonymized data only; no production or customer data used.
+- [Company] technical POC available ≥ [4] hours/week.
+- Permission rules supplied as a simple policy set for POC.
+- Compression must be lossless for correct tool invocation.
 
 ## Risks & Dependencies
-- Integration with existing systems may pose challenges.
-- Ensuring security and performance targets are met.
-- Dependence on cloud infrastructure for deployment.
-
----
-
-### Statement_of_Work_RFP
-
-## Project Overview
-Develop an enterprise marketplace platform for an organization to streamline vendor onboarding, catalog management, workflows, approvals, analytics, and integrations. The solution addresses the need for scalable, secure, and automated vendor and asset management processes.
-
-## Objectives & Success Criteria
-- Enable efficient vendor onboarding and authentication
-- Provide AI-assisted workflow generation for marketplace operations
-- Support catalog and asset management with robust reporting and analytics
-- Ensure platform scalability, security, and cloud-native operation
-- Pass functional testing, security validation, and meet performance targets
-
-## Scope
-### In Scope
-- Vendor onboarding and authentication functionality
-- Workflow engine with AI-assisted workflow generation
-- Marketplace features for catalog and asset management
-- Reporting and analytics modules
-- API development for integrations
-- Source code, documentation, deployment scripts, and training
-
-### Out of Scope
-- Not specified
-
-## Key Stakeholders
-| Role            | Responsibility                    | Organisation      |
-|-----------------|-----------------------------------|-------------------|
-| Product Owner   | Requirements definition, oversight | Not specified     |
-| End Users       | Platform usage and feedback        | Not specified     |
-| Technical Lead  | Solution architecture, delivery    | Not specified     |
-
-## Deliverables
-1. Source code for the marketplace platform
-2. APIs for integrations
-3. Documentation
-4. Deployment scripts
-5. Training materials
-
-## Timeline & Milestones
-Not specified.
-
-## Technical Constraints & Assumptions
-- Platform must be cloud-native
-- Security validation required
-- AI-assisted workflow generation must be included
-
-## Risks & Dependencies
-- Risk of failing functional testing, security validation, or performance targets
-- Dependency on cloud infrastructure for deployment
+- Risk of poor retrieval performance on ambiguous or multi-tool queries.
+- Risk that schema compression could break tool calls if not truly lossless.
+- Dependency on timely provision of tool schemas, permission policies, and test questions from [Company].
+- Dependency on access to LLM API and embedding models.
+- Risk that permission filtering may not be correctly implemented, leading to unauthorized schema exposure.
+- Dependency on [Company] technical lead for reviews and approvals.

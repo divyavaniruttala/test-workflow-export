@@ -7,22 +7,29 @@ copy its contents into your project root, and restart.
 
 ## Fill in your credentials
 
-The `.mcp.json` (and equivalent IDE config files) include entries for every integration
-connected to this workflow. Non-sensitive values (server URL, project key, org URL) are
-pre-filled. **You must add your own personal API credentials before the MCPs will work.**
+The MCP config files include entries for every integration connected to this workflow.
+Non-sensitive values (server URL, project key, org URL) are pre-filled. **You must add
+your own personal API credentials before the MCPs will work.**
 
-Find the placeholder values marked `<YOUR_...>` in `.mcp.json` and replace them:
+Find the placeholder values marked `<YOUR_...>` in your IDE's MCP config file and replace them:
+
+> **MCP config file location by IDE:**
+> - **Claude Code** → `.mcp.json` (project root)
+> - **Kiro** → `.kiro/settings/mcp.json`
+> - **VS Code / Copilot** → `.vscode/mcp.json`
+> - **Cursor** → `.cursor/mcp.json`
 
 | Integration | Placeholder | Where to get it |
 |---|---|---|
-| **Jira** | `ATLASSIAN_USER_EMAIL` | Your Atlassian account email |
+| **Jira** | `ATLASSIAN_EMAIL` | Your Atlassian account email |
 | **Jira** | `ATLASSIAN_API_TOKEN` | https://id.atlassian.com/manage-profile/security/api-tokens |
+| **Jira** | `JIRA_PROJECT_KEY` | Your Jira project key, e.g. `PROJ` |
 | **Confluence** | `ATLASSIAN_USER_EMAIL` / `ATLASSIAN_API_TOKEN` | Same Atlassian account + token as Jira (same site) |
 | **GitHub** | `GITHUB_PERSONAL_ACCESS_TOKEN` | https://github.com/settings/tokens → Fine-grained PAT or classic token (repo + project scopes) |
 | **Azure DevOps** | `AZURE_DEVOPS_PAT` | Azure DevOps → User Settings → Personal access tokens |
 
 > These credentials are **personal** — each developer on the team fills in their own token.
-> Never commit a filled-in `.mcp.json` to source control.
+> Never commit a filled-in MCP config file to source control.
 
 ---
 
@@ -31,11 +38,13 @@ Find the placeholder values marked `<YOUR_...>` in `.mcp.json` and replace them:
 If your IDE shows **"MCP error -32000: Connection closed"** or **"Failed"** next to the
 `frontier` MCP server:
 
-1. **Check the `FRONTIER_API_URL` in `.mcp.json`** (or `.cursor/mcp.json` / `.vscode/mcp.json`).
+1. **Check the `FRONTIER_API_URL` in your MCP config file** (`.mcp.json` for Claude Code,
+   `.kiro/settings/mcp.json` for Kiro, `.vscode/mcp.json` for VS Code / Copilot,
+   `.cursor/mcp.json` for Cursor).
    It must point to the running Frontier platform gateway. If it says `http://localhost:8000`
    and you're using a hosted deployment, update it to your platform URL.
 
-2. **If it points to a ngrok URL** that's no longer running — open `.mcp.json`,
+2. **If it points to a ngrok URL** that's no longer running — open your IDE's MCP config file,
    replace the `FRONTIER_API_URL` value with the current Frontier gateway URL, and
    click **Reconnect** in your IDE.
 
@@ -166,15 +175,19 @@ themselves require only Node.
 ## Assets in this workflow
 
 ### Skills (auto-triggered by Claude based on context)
-- **error_handling_and_retry_specification_skill**: 
-- **resilience_pattern_implementation_skill**: 
-- **api_usage_documentation_skill**: 
-- **typed_client_wrapper_skill**: 
-- **monitoring_alert_configuration_skill**: 
-- **end_to_end_integration_testing_skill**: 
-- **api_contract_review_skill**: 
-- **mock_server_setup_skill**: 
-- **secrets_management_skill**: 
+- **requirements_gathering_skill**: Use when the user asks to gather and document detailed requirements for an online food ordering app, including user interface, secure registration, menu management, shopping cart, payment, order...
+- **data_modeling_skill**: Use when the user asks to design and document data models, ensuring privacy and security compliance. Triggers on: "define entity schemas," "specify field types and validation," "map relationships...
+- **responsiveness_testing_skill**: Use when the user asks to verify the app's UI is responsive and accessible on all target platforms. Triggers on: responsiveness testing, cross-device UI validation, accessibility checks. Handles...
+- **stakeholder_interview_facilitation_skill**: Use when the user asks to facilitate interviews to gather detailed requirements and clarify stakeholder needs. Triggers on: "stakeholder interview", "requirements gathering", "clarify user/business...
+- **api_specification_authoring_skill**: Use when the user asks to author REST API contracts for an online food ordering app. Triggers on: API contract drafting, endpoint schema definition, authentication and security documentation....
+- **authentication_security_review_skill**: Use when the user asks to review authentication logic for security and privacy compliance. Triggers on: authentication code review, privacy checklist, security vulnerability assessment. Handles...
+- **payment_gateway_integration_skill**: Use when the user asks to integrate payment gateway(s) into the application. Triggers on: payment gateway integration, checkout payment, secure transaction handling. Handles step-by-step...
+- **wireframe_design_skill**: Use when the user asks to draft wireframes for each user journey, review for usability, and iterate as needed. Triggers on: wireframe drafting, user flow design, usability review. Handles creation...
+- **secure_checkout_implementation_skill**: Use when the user asks to implement a secure, PCI-compliant checkout process for an online food ordering app. Triggers on: shopping cart integration, payment gateway setup, secure checkout. Handles...
+- **acceptance_criteria_authoring_skill**: Acceptance Criteria Authoring
+- **compliance_validation_skill**: Step-by-step compliance validation for new features in production.
+- **user_flow_mapping_skill**: Use when the user asks to visualize user flows for each journey, ensuring logical navigation and clear decision points. Triggers on: mapping user flows, designing navigation steps, highlighting...
+- **transaction_error_handling_skill**: Use when the user asks to handle payment transaction errors, provide clear user feedback, or ensure auditability in an online food ordering app. Triggers on: payment failure, checkout error,...
 
 ### Commands (user-invoked slash commands — type /slug in your IDE)
 _No commands configured._
@@ -188,15 +201,7 @@ the Observability dashboard stay in sync automatically.
 
 ### GitHub Webhook
 
-Register this webhook in your GitHub repo → **Settings → Webhooks → Add webhook**:
-
-| Field | Value |
-|---|---|
-| Payload URL | `http://localhost:8000/webhooks/git-e0ac33d51bcd-7c393c5e` |
-| Content type | `application/json` |
-| Events | `push`, `pull_request` |
-
-Frontier automatically forwards all events to the Observability dashboard — no second webhook needed.
+_No git trigger configured. Go to Project → Integrations → Git → Set up webhook._
 
 ### Jira Webhook
 

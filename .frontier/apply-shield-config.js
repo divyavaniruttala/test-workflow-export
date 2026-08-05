@@ -8,9 +8,9 @@ const path = require("path");
 
 const SHIELD_ENV = {
   "SHIELD_PDS_URL": "",
-  "SHIELD_TENANT_ID": "d75c8393-b6f7-48bd-a05b-d85b1be9dc5f",
-  "SHIELD_PROJECT_ID": "00e81af7-456d-4b8e-bfb8-70b805ba24a5",
-  "SHIELD_SCOPE_ID": "473a2f56-160e-4d54-9ebe-e4541a839b5a",
+  "SHIELD_TENANT_ID": "6eed11ba-32f0-4134-a7d5-c363b5b00ac1",
+  "SHIELD_PROJECT_ID": "b9c126ba-5d38-443e-8c2f-ba7e14dcb9e9",
+  "SHIELD_SCOPE_ID": "a72e597a-e86f-4022-8b2f-aad7b057f025",
   "SHIELD_AGENT_ID": "",
   "SHIELD_FAIL_MODE": "closed"
 };

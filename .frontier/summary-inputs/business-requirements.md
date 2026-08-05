@@ -1,120 +1,109 @@
 # Business Requirements
 
-### User_Stories
+### SOW_React_to_Angular
+
+**Source file:** `.frontier/docs/business-requirements/SOW_React_to_Angular.md`
 
 ## Business Context
-The system addresses the challenge of onboarding vendors to a marketplace platform, ensuring only verified vendors can sell products. The goal is to streamline vendor registration, verification, and workflow publication, improving marketplace integrity and operational efficiency.
+The Frontier platform's frontend, currently built in React, is being migrated to Angular using a micro-frontend architecture. The business goal is to achieve pixel- and behavior-identical parity with the existing UI, maintaining all authentication, authorization, and multi-tenant logic, while leaving backend APIs and data untouched. This migration addresses maintainability and scalability pain points, enabling domain-based separation and operational improvements without disrupting current backend services.
 
 ## Functional Capabilities
 
-**Vendor Registration & Onboarding**
-- (FR-001) Vendors must be able to register on the platform to become eligible to sell products.
-- (FR-002) The system must support document submission as part of vendor registration.
+### Application Shell & Navigation
+- FR-001: Rebuild the full application shell in Angular, including login (SSO), admin login, sign-out, access-pending, workspace selector, three-tier sidebar navigation, header, footer, breadcrumbs, dashboard, and remote-loading shell.
+- FR-002: Sidebar must display all navigation items from the source; non-migrated screens route to a labeled placeholder, never a broken link (AC-6).
 
-**Vendor Approval & Verification**
-- (FR-003) Admins must be able to review and approve vendor registrations after verifying submitted documents.
-- Acceptance Criteria: Only users with admin roles can approve vendors; all approval actions are logged for audit history.
+### Micro-Frontend Architecture
+- FR-003: Implement one host Angular app and multiple remote apps split by domain, using a federation mechanism (Native Federation or Module Federation via custom builder).
+- FR-004: Each screen (~91 routes) is assigned to exactly one remote or the host/shared library.
+- FR-005: Host must degrade gracefully if a remote is unreachable at runtime; defined fallback for that remote’s routes, rest of host remains usable.
 
-**Workflow Publication**
-- (FR-004) Project admins must be able to publish workflows to the marketplace.
-- Acceptance Criteria: Role-based access control ensures only project admins can publish workflows; notifications are sent upon publication.
+### Shared Services & UI Library
+- FR-006: Shared UI component library and singleton services (auth, session, workspace, permission) must be consumed by host and all remotes, never duplicated per remote.
+- FR-007: Version alignment of Angular, RxJS, and zone.js across host and remotes; verified at dev and production build (AC-1).
 
-**Notifications & Audit History**
-- The system must generate notifications for relevant actions (e.g., registration, approval, publication).
-- All key actions (registration, approval, publication) must be recorded in an audit history.
+### Authentication & Authorization
+- FR-008: Preserve all authentication (real SSO and break-glass admin) and authorization logic, including three-tier multi-tenant structure (Platform / Customer / Project).
+- FR-009: Route guards enforce existing role/tier rules, consistent across host and remotes.
+
+### Screen Fidelity & Validation
+- FR-010: Recreate all in-scope screens with identical fields, labels, validation, error/empty/loading states, and API behavior.
+- FR-011: Match visual design exactly (colors, banners, gradients, icons, spacing, badges, modals) using the same design tokens as the source.
+- FR-012: All screens must render with real backend data, zero console errors (AC-2).
+- FR-013: Any deviation from 1:1 fidelity must be documented with rationale (AC-8).
+
+### Routing & State Management
+- FR-014: Lazy-loaded routes per remote; host resolves route-to-remote mapping.
+- FR-015: Signal-based singleton services mirror the source’s store pattern 1:1.
+
+### Dev Orchestration
+- FR-016: Documented port allocation for host and each remote; single script starts all together.
+
+### Acceptance Criteria
+- AC-1: Production build completes with zero errors.
+- AC-2: All screens render with real backend data, zero console errors.
+- AC-3: Every field, label, validation rule, and error message matches the source exactly.
+- AC-4: Visual output matches the source exactly.
+- AC-5: Login works end-to-end against the live backend.
+- AC-6: Sidebar shows every navigation item; non-migrated items route to labeled placeholder.
+- AC-7: No changes to backend repository.
+- AC-8: Any deviation from 1:1 fidelity is documented explicitly.
 
 ## Non-Functional Requirements
 
-**Security & Access Control**
-- Role-based access must be enforced for all critical actions (registration, approval, publication).
+### Performance
+- Production build must complete with zero errors (AC-1).
+- All screens must render with real backend data and zero console errors (AC-2).
 
-**Auditability**
-- All actions related to vendor onboarding and workflow publication must be recorded for audit purposes.
+### Visual Fidelity
+- Visual output (colors, banners, spacing, icons) must match the source exactly (AC-4).
+
+### Reliability
+- Host must remain usable if any remote is unreachable; defined fallback for affected routes.
+
+### Version Alignment
+- Angular, RxJS, and zone.js versions must be pinned identically across host and remotes; verified at dev and production build.
 
 ## User Roles
 
-| Role          | Key Responsibilities                          | Primary Needs                                   |
-|---------------|-----------------------------------------------|-------------------------------------------------|
-| Vendor        | Register, submit documents                    | Quick onboarding, clear status notifications    |
-| Admin         | Verify documents, approve vendors             | Efficient review tools, audit trail access      |
-| Project Admin | Publish workflows to marketplace              | Controlled publishing, notification on actions  |
+| Role               | Key Responsibilities                                      | Primary Needs                                  |
+|--------------------|----------------------------------------------------------|------------------------------------------------|
+| Platform Admin     | Manage platform users, feature flags, configuration      | Access to admin screens, reliable auth, full navigation |
+| Customer Admin     | Manage customer users, projects, marketplace selections  | Access to customer/project screens, correct role enforcement |
+| Project User       | Manage project assets, context, execution workflows      | Access to project-level screens, seamless navigation |
+| General User       | Access dashboard, profile, knowledge base, audit logs    | Consistent UI, accurate data, secure authentication |
 
 ## Integration Points
 
-- None explicitly stated.
+- OAuth/SSO Provider (inbound): For authentication and session management.
+- Existing REST APIs (outbound): For all data operations; contracts unchanged.
+- Design token config files (inbound): For visual fidelity (colors, fonts, spacing).
 
 ## Key Data Entities
 
-- Vendor (registration details, documents)
-- Workflow (details, publication status)
-- Audit Log (records of actions)
-- Notification (event and recipient data)
+- User (with role/tier attributes)
+- Customer
+- Project
+- Asset
+- Estimate
+- Workflow
+- Knowledge Base Entry
+- Audit Log
+- Marketplace Item
+- Context Type
+- Blueprint
 
 ## Technical & Regulatory Constraints
 
-- Role-based access control must be implemented.
-- Audit history must be maintained for all critical actions.
+- Must use Angular (latest stable), standalone components, native control-flow syntax.
+- Micro-frontend topology: host + N remotes, with federation mechanism applied identically.
+- Shared dependencies (auth/session/workspace/permission services, UI kit) must be singleton-consumed, not duplicated.
+- No changes to backend, database, or API contracts.
+- Styling must use same CSS/Tailwind config and design tokens as source.
+- Dev server must run on environment-fixed port for SSO testing.
+- Angular, RxJS, and zone.js versions must be pinned and aligned across host and remotes.
+- No backend code or infrastructure changes permitted.
 
 ## Open Questions & Gaps
 
-- None explicitly flagged.
-
----
-
-### Business_Requirements
-
-## Business Context
-The system aims to streamline and automate the vendor onboarding process for the organization, addressing inefficiencies and delays in the current manual approach. The goal is to reduce vendor onboarding time by 60%, enhance governance, and provide robust workflow automation within the vendor management domain.
-
-## Functional Capabilities
-
-**Vendor Registration & Onboarding**
-- (FR-001) Allow vendors to self-register and submit required information and documents.
-- (FR-002) Support automated and manual document verification during onboarding.
-
-**Approvals & Workflow Automation**
-- (FR-003) Enable configurable approval workflows for vendor onboarding steps.
-- (FR-004) Provide a workflow builder for administrators to design and modify onboarding processes.
-
-**Notifications & Communication**
-- (FR-005) Send automated notifications to vendors and internal users at key workflow stages.
-
-**Audit & Governance**
-- (FR-006) Maintain audit logs of all onboarding activities and workflow actions for compliance and traceability.
-
-## Non-Functional Requirements
-
-- Ensure 99.9% system uptime.
-- Implement role-based access control (RBAC) for all user actions.
-- Encrypt all sensitive data at rest and in transit.
-- Support horizontal scalability to handle increased onboarding volume.
-- Provide observability features for monitoring system health and usage.
-
-## User Roles
-
-| Role                | Key Responsibilities                                       | Primary Needs                              |
-|---------------------|-----------------------------------------------------------|--------------------------------------------|
-| Vendor              | Register and submit onboarding documents                   | Easy onboarding, status visibility         |
-| Administrator       | Configure workflows, manage approvals, monitor onboarding  | Workflow control, audit, compliance        |
-| Approver            | Review and approve/reject vendor submissions               | Timely notifications, clear task list      |
-
-## Integration Points
-
-- Outbound: Document verification service (for validating submitted vendor documents)
-- Inbound/Outbound: Notification service (for sending and tracking onboarding notifications)
-- Outbound: Audit/logging system (for storing audit trails)
-
-## Key Data Entities
-
-- Vendor Profile (includes registration data and documents)
-- Workflow Definition (configurable onboarding processes)
-- Approval Record (individual approval/rejection actions)
-- Audit Log Entry (records of all onboarding and workflow events)
-
-## Technical & Regulatory Constraints
-
-- Must be deployed on a cloud platform.
-- Must comply with relevant regulatory requirements (e.g., data protection).
-- Architecture must be API-first.
-- All sensitive data must be encrypted.
-- Must implement role-based access control (RBAC).
+- Screens gated behind a tier/role not held by available test accounts cannot be live-verified without a role change; these must be flagged explicitly.

@@ -23,7 +23,6 @@ Use the **Azure DevOps MCP** tools:
 
 - `push_files` — commit and push files to a branch
 - `create_pull_request` — open a pull request from the branch
-- Target repo: `divyavaniruttala/test-workflow-export`
 
 1. Create a branch from `main` (or `master`)
 2. Push the specified files

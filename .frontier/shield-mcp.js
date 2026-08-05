@@ -26,11 +26,16 @@
 
 const fs = require("fs");
 const path = require("path");
+const os = require("os");
 const readline = require("readline");
 const { execFileSync } = require("child_process");
 
 const PROTOCOL_VERSION = "2024-11-05";
-const PDS_TIMEOUT_MS = 5000;
+// 10s (was 5s): the PDS lazily refetches its OPA policy bundle from the
+// control-plane every 5 minutes per tenant, and that synchronous refetch can
+// occasionally take a few seconds — a too-tight timeout here reads as
+// "pds_unreachable" and fails closed even though the PDS is healthy.
+const PDS_TIMEOUT_MS = 10000;
 
 function logErr(msg) {
   try {
@@ -81,6 +86,8 @@ const CONFIG = {
   controlPlaneUrl: (process.env.SHIELD_CONTROL_PLANE_URL || yaml.control_plane_url || "http://localhost:9000").replace(/\/+$/, ""),
   pdsUrl: (process.env.SHIELD_PDS_URL || yaml.pds_url || "http://localhost:9010").replace(/\/+$/, ""),
   tenantId: process.env.SHIELD_TENANT_ID || yaml.tenant_id || "",
+  projectId: process.env.SHIELD_PROJECT_ID || yaml.project_id || "",
+  scopeId: process.env.SHIELD_SCOPE_ID || yaml.scope_id || "",
   failMode: (process.env.SHIELD_FAIL_MODE || yaml.fail_mode || "closed").toLowerCase(),
   token: process.env.SHIELD_API_TOKEN || "",
 };
@@ -111,10 +118,47 @@ function failDecision(reason) {
   return { decision: "allow", risk_score: 0, reason_codes: [`${reason}_fail_open`], ttl_ms: 5000 };
 }
 
+// A 4xx from the PDS means the request was malformed (missing/mistyped field
+// for this endpoint) — the PDS never actually evaluated any content, so this
+// is NOT a policy decision and must never be reported as "blocked". Reporting
+// it as decision:"block" (the old behavior) reads to the caller as "Shield
+// denied this," which is wrong and undermines trust in real denials — Guard
+// Logs never even see this request since it 422'd before evaluation. Reusing
+// "block"/"allow" here would also invite defaulting the missing field to make
+// the 4xx go away, which would make Shield evaluate blank content instead of
+// the real one — a much worse bug. Keep this outcome distinct so callers can
+// tell "Shield said no" apart from "this request was shaped wrong."
+function clientErrorDecision(reason, detail) {
+  return { decision: "client_error", risk_score: null, reason_codes: [reason], detail, ttl_ms: 0 };
+}
+
+// 1. explicit override, 2. git user.email (real work email), 3. OS user.
+// Mirrors resolveActorId() in shield-hook.js. Without this, an LLM-agent call
+// that omits context.actor_id (easy to forget — it's not part of any tool
+// schema, just a convention the CLAUDE.md instructions ask for) gets a 422
+// from the PDS, and (per fail-mode) shield_decide returns a synthetic block
+// with reason_codes ["pds_rejected_http_422"] — which an agent then has no
+// real risk_score to report, hence "risk score: not returned by tool" instead
+// of an actual decision (2026-07-09).
+function resolveActorId(explicit) {
+  const e = (explicit || "").trim();
+  if (e) return e;
+  try {
+    const email = execFileSync("git", ["config", "user.email"], {
+      timeout: 2000,
+      stdio: ["ignore", "pipe", "ignore"],
+    }).toString().trim();
+    if (email) return email;
+  } catch (_) {
+    /* no git / no email */
+  }
+  return process.env.USER || process.env.USERNAME || "unknown";
+}
+
 // Build a minimal valid decision context when the caller didn't supply one, so
-// shield_decide works as an LLM-facing tool out of the box. The PDS requires a
-// UUID tenant_id + ide + request_ts; without this a contextless call 422s and
-// (per fail-mode) blocks — which reads as "Shield is broken" when it isn't.
+// shield_decide works as an LLM-facing tool out of the box. Without this a
+// contextless call 422s and (per fail-mode) blocks — which reads as "Shield is
+// broken" when it isn't.
 function withContext(payload) {
   const p = payload && typeof payload === "object" ? { ...payload } : {};
   if (!p.context || typeof p.context !== "object") {
@@ -123,6 +167,19 @@ function withContext(payload) {
     p.context = { ...p.context };
   }
   if (!p.context.tenant_id && CONFIG.tenantId) p.context.tenant_id = CONFIG.tenantId;
+  if (!p.context.project_id && CONFIG.projectId) p.context.project_id = CONFIG.projectId;
+  if (!p.context.scope_id && CONFIG.scopeId) p.context.scope_id = CONFIG.scopeId;
+  // The PDS coerces an empty-string tenant_id to null (DecideContext validator),
+  // but has no equivalent for project_id/scope_id — Pydantic rejects "" as an
+  // invalid UUID for those with a 422, which (fail_mode=closed) reads as Shield
+  // blocking everything. A tool-calling LLM agent has no schema telling it these
+  // must be a real UUID or omitted (shield_decide's inputSchema takes a free-form
+  // payload object), so it can easily send "" when it doesn't know the real value.
+  // Drop the key entirely when it's still empty after the CONFIG fallback above,
+  // so Pydantic's default (None) applies instead of failing validation.
+  if (p.context.project_id === "") delete p.context.project_id;
+  if (p.context.scope_id === "") delete p.context.scope_id;
+  if (!p.context.actor_id) p.context.actor_id = resolveActorId(p.context.actor_id);
   if (!p.context.ide) p.context.ide = "claude_code";
   if (!p.context.request_ts) p.context.request_ts = new Date().toISOString();
   return p;
@@ -132,19 +189,48 @@ function withContext(payload) {
 // proxies (Zscaler etc.) where Node's bundled CA store fails with
 // UNABLE_TO_GET_ISSUER_CERT_LOCALLY. Available on Windows 10/11, macOS, and
 // all mainstream Linux distros out-of-the-box.
+//
+// The JSON body goes through a temp file (`-d @file`), NOT a literal `-d <json>`
+// CLI argument. Non-ASCII characters (em dashes, curly quotes, accented
+// letters) in a prompt do not reliably survive as UTF-8 when passed as a raw
+// command-line argument to a spawned process on Windows — the PDS then rejects
+// the corrupted body with HTTP 400, which (fail_mode=closed) reads as Shield
+// blocking a normal prompt for no visible reason (2026-07-09).
+//
+// Also pin to the native System32 curl.exe on Windows rather than a bare
+// "curl" lookup: if PATH resolves Git for Windows' bundled mingw64 curl
+// first (extremely common — nearly every dev machine with Git installed),
+// that curl ships its own ca-bundle.crt and does NOT trust proxy-injected
+// roots, failing with "SSL certificate problem: unable to get local issuer
+// certificate" against a corporate SSL-inspecting proxy even though the
+// identical request succeeds via System32's curl (Schannel / OS cert store).
+// That failure is indistinguishable from the PDS being down, and with
+// fail_mode=closed it silently blocks every call (2026-07-10).
+const WIN_SYSTEM_CURL = "C:\\Windows\\System32\\curl.exe";
+const CURL_BIN = (process.platform === "win32" && fs.existsSync(WIN_SYSTEM_CURL))
+  ? WIN_SYSTEM_CURL
+  : "curl";
+
 function curlPost(url, payload, token, timeoutMs) {
+  let tmpFile;
+  try {
+    tmpFile = path.join(os.tmpdir(), `frontier-shield-mcp-${process.pid}-${Math.random().toString(36).slice(2)}.json`);
+    fs.writeFileSync(tmpFile, JSON.stringify(payload), "utf8");
+  } catch (_) {
+    return null;
+  }
   const args = [
     "-s",
     "--max-time", String(Math.ceil(timeoutMs / 1000)),
     "-X", "POST",
-    "-H", "Content-Type: application/json",
+    "-H", "Content-Type: application/json; charset=utf-8",
     "--write-out", "\n%{http_code}",
-    "-d", JSON.stringify(payload),
+    "-d", `@${tmpFile}`,
   ];
   if (token) args.push("-H", `Authorization: Bearer ${token}`);
   args.push(url);
   try {
-    const raw = execFileSync("curl", args, {
+    const raw = execFileSync(CURL_BIN, args, {
       timeout: timeoutMs + 2000,
       stdio: ["ignore", "pipe", "ignore"],
     }).toString();
@@ -154,6 +240,8 @@ function curlPost(url, payload, token, timeoutMs) {
     return { ok: status >= 200 && status < 300, status, body };
   } catch (_) {
     return null;
+  } finally {
+    try { fs.unlinkSync(tmpFile); } catch (_) { /* best effort cleanup */ }
   }
 }
 
@@ -166,20 +254,29 @@ function decide(endpoint, payload) {
   }
 
   const url = `${CONFIG.pdsUrl}/v1/decide/${endpoint}`;
-  const result = curlPost(url, payload || {}, CONFIG.token, PDS_TIMEOUT_MS);
+  let result = curlPost(url, payload || {}, CONFIG.token, PDS_TIMEOUT_MS);
+  if (!result) {
+    // One retry before failing closed — absorbs a transient PDS-side bundle
+    // refetch spike instead of blocking on the first unlucky timeout.
+    logErr(`PDS unreachable at ${url} on first attempt — retrying once`);
+    result = curlPost(url, payload || {}, CONFIG.token, PDS_TIMEOUT_MS);
+  }
   if (!result) {
     logErr(`PDS unreachable at ${url} — fail_${CONFIG.failMode}`);
     return failDecision("pds_unreachable");
   }
   if (!result.ok) {
-    // Distinguish a reachable-but-rejecting PDS (4xx = bad request/config,
-    // e.g. malformed payload) from server errors (5xx). Mislabeling a 422 as
-    // "pds_unreachable" sends developers chasing connectivity when the PDS is
-    // healthy and the request was malformed.
-    const reason =
-      result.status >= 400 && result.status < 500
-        ? `pds_rejected_http_${result.status}`
-        : `pds_error_http_${result.status}`;
+    // 4xx = the PDS rejected the request shape (bad/missing field) without
+    // evaluating any content — not a policy decision, so it must never come
+    // back as decision:"block" (that reads as "Shield denied this" and
+    // erodes trust in real denials). 5xx = the PDS itself errored while
+    // trying to evaluate — that's the fail-closed/fail-open case.
+    if (result.status >= 400 && result.status < 500) {
+      const reason = `pds_rejected_http_${result.status}`;
+      logErr(`PDS ${endpoint} returned HTTP ${result.status} (${reason}) — request malformed, not a policy decision: ${result.body}`);
+      return clientErrorDecision(reason, result.body);
+    }
+    const reason = `pds_error_http_${result.status}`;
     logErr(`PDS ${endpoint} returned HTTP ${result.status} (${reason})`);
     return failDecision(reason);
   }
@@ -237,12 +334,35 @@ function handle(req) {
         tools: [
           {
             name: "shield_decide",
-            description: "Ask the Frontier Shield PDS for a governance decision",
+            description:
+              "Ask the Frontier Shield Policy Decision Service (PDS) for a governance " +
+              "decision on a SPECIFIC action. Pick the endpoint that matches the KIND " +
+              "of action being evaluated — do NOT default to \"prompt\" for a command, " +
+              "file access, tool output, or MCP call check; each has its own endpoint " +
+              "and payload shape below, and using the wrong one evaluates the wrong " +
+              "guard and will not reflect the real risk.",
             inputSchema: {
               type: "object",
               properties: {
-                endpoint: { type: "string" },
-                payload: { type: "object" },
+                endpoint: {
+                  type: "string",
+                  enum: ["prompt", "command", "file_access", "output", "mcp_call", "architecture"],
+                  description:
+                    "Which guard to evaluate. Choose based on the payload you have:\n" +
+                    "- \"prompt\": raw user/developer text, checked for secrets/PII/jailbreak patterns. payload: {\"prompt\": \"<text>\"}\n" +
+                    "- \"command\": a shell command about to run. payload: {\"command\": \"<shell command>\"}\n" +
+                    "- \"file_access\": a file read or write about to happen. payload: {\"path\": \"<file path>\", \"op\": \"read\" | \"write\"}\n" +
+                    "- \"output\": generated code/text about to be shown, checked for leaked secrets. payload: {\"artifact_text\": \"<text>\"}\n" +
+                    "- \"mcp_call\": an MCP tool invocation about to happen. payload: {\"server\": \"<mcp server name>\", \"tool\": \"<tool name>\", \"args_text\": \"<JSON string of the tool arguments>\"}\n" +
+                    "- \"architecture\": a code snippet about to be written, checked for ADR/dependency/license drift. payload: {\"code\": \"<source code>\"}",
+                },
+                payload: {
+                  type: "object",
+                  description:
+                    "The endpoint-specific fields listed above, and only those — " +
+                    "tenant_id/actor_id/ide/request_ts are filled in automatically, " +
+                    "do not include a \"context\" key yourself.",
+                },
               },
               required: ["endpoint", "payload"],
             },

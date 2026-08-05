@@ -131,6 +131,18 @@ const SESSION = {
 // proxies (Zscaler etc.) where Node's bundled CA store fails with
 // UNABLE_TO_GET_ISSUER_CERT_LOCALLY. Available on Windows 10/11, macOS, and
 // all mainstream Linux distros out-of-the-box.
+//
+// Pin to the native System32 curl.exe on Windows rather than a bare "curl"
+// lookup: if PATH resolves Git for Windows' bundled mingw64 curl first
+// (extremely common on dev machines), that curl ships its own ca-bundle.crt
+// and does NOT trust proxy-injected roots, failing with "SSL certificate
+// problem: unable to get local issuer certificate" even though the identical
+// request succeeds via System32's curl (Schannel / OS cert store).
+const WIN_SYSTEM_CURL = "C:\\Windows\\System32\\curl.exe";
+const CURL_BIN = (process.platform === "win32" && fs.existsSync(WIN_SYSTEM_CURL))
+  ? WIN_SYSTEM_CURL
+  : "curl";
+
 function httpRequest(method, url, { json, timeoutMs = 120000 } = {}) {
   const args = [
     "-s",
@@ -145,7 +157,7 @@ function httpRequest(method, url, { json, timeoutMs = 120000 } = {}) {
   }
   args.push(url);
   try {
-    const raw = execFileSync("curl", args, {
+    const raw = execFileSync(CURL_BIN, args, {
       timeout: timeoutMs + 2000,
       stdio: ["ignore", "pipe", "ignore"],
     }).toString();

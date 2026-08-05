@@ -1,17 +1,18 @@
 {
   "env": {
-    "FRONTIER_API_KEY": "frt_af9e7136645b3680ebc91f6736a873ad4715d13ee679a3c8dbc1eda3188d37ea",
-    "FRONTIER_CUSTOMER_ID": "9b10891c-bf32-4f06-94f8-95f3eda08ce3",
-    "FRONTIER_PROJECT_ID": "e0ac33d5-1bcd-4af6-8c4f-81832ad7f54e",
+    "FRONTIER_API_KEY": "frt_00708b7274a023c6cacdb6b8c9117e978c85d515928be0a5f82b193b7ccb56b3",
+    "FRONTIER_CUSTOMER_ID": "4e9c4a2a-dfd1-481f-8cc4-6257145523ab",
+    "FRONTIER_PROJECT_ID": "7e28f98a-3077-4806-bf13-70acc7e1deb1",
     "FRONTIER_USER_ID": "",
     "FRONTIER_USER_EMAIL": "",
-    "FRONTIER_WORKFLOW_ID": "293ebc54-857a-4c1e-915c-ed2b54ad18bc",
-    "FRONTIER_WORKFLOW_NAME": "Application Library Management System SDLC",
-    "FRONTIER_BASE_URL": "http://localhost:8000",
+    "FRONTIER_WORKFLOW_ID": "0dc2ee04-7dc6-4b17-8064-0737f9ebbe85",
+    "FRONTIER_WORKFLOW_NAME": "Online Food Ordering App End-to-End SDLC Workflow",
+    "FRONTIER_EXPORT_ID": "7ab400d8-174f-4217-8740-034ef75c15cf",
+    "FRONTIER_BASE_URL": "https://ca-frontier-gateway-dev.calmsand-29c2201f.centralindia.azurecontainerapps.io",
     "SHIELD_PDS_URL": "",
-    "SHIELD_TENANT_ID": "d75c8393-b6f7-48bd-a05b-d85b1be9dc5f",
-    "SHIELD_PROJECT_ID": "00e81af7-456d-4b8e-bfb8-70b805ba24a5",
-    "SHIELD_SCOPE_ID": "473a2f56-160e-4d54-9ebe-e4541a839b5a",
+    "SHIELD_TENANT_ID": "6eed11ba-32f0-4134-a7d5-c363b5b00ac1",
+    "SHIELD_PROJECT_ID": "b9c126ba-5d38-443e-8c2f-ba7e14dcb9e9",
+    "SHIELD_SCOPE_ID": "a72e597a-e86f-4022-8b2f-aad7b057f025",
     "SHIELD_AGENT_ID": "",
     "SHIELD_API_TOKEN": "",
     "SHIELD_FAIL_MODE": "closed",
@@ -67,15 +68,6 @@
             "timeout": 15
           }
         ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \".claude/hooks/caveman-mode-tracker.js\"",
-            "timeout": 5
-          }
-        ]
       }
     ],
     "PostToolUse": [
@@ -109,17 +101,6 @@
         ]
       }
     ],
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \".claude/hooks/caveman-activate.js\"",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
     "PreToolUse": [
       {
         "matcher": ".*",
@@ -127,6 +108,46 @@
           {
             "type": "command",
             "command": "node .frontier/shield-hook.js PreToolUse"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/scripts/on-pr-open-test-and-review-hook.sh",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/scripts/menu-management-order-customization-precommit-hook.sh",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/scripts/pre-merge-compliance-gate-hook.sh",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/scripts/order-tracking-notification-validation-hook.sh",
+            "timeout": 30
           }
         ]
       }
